@@ -1,0 +1,31 @@
+{
+  "name": "cursor-md-ext",
+  "version": "1.0.0",
+  "description": "cheatsheet and other helper functions",
+  "keywords": [
+    "markdown",
+    "cursor",
+    "extensions",
+    "vcode",
+    "cheatsheet"
+  ],
+  "homepage": "https://github.com/Koderguy/cursor-md-ext#readme",
+  "bugs": {
+    "url": "https://github.com/Koderguy/cursor-md-ext/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Koderguy/cursor-md-ext.git"
+  },
+  "license": "ISC",
+  "author": "Richard Chong",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "@tsconfig/node22": "^22.0.2",
+    "typescript": "^5.8.3"
+  }
+}
