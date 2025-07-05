@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Markdown Cheatsheet Sidebar (Dark)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto+Slab:wght@500&display=swap" rel="stylesheet"/>
+  <style>
+    
+    :root {
+      --bg: #181a1f;
+      --fg: #e4e6eb;
+      --accent: #9cdcfe;
+      --max-w: 280px;
+      --pad: 0.75rem;
+      --card-bg: #21252b;
+      --border: #2f333d;
+      --shadow: rgba(0,0,0,0.6);
+      --code-bg: #1e1e24;
+      --preview-bg: #2b2d32;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      color: var(--fg);
+      background: var(--bg);
+      display: flex;
+      height: 100vh;
+      /* allow horizontal overflow on the body */
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    aside {
+      flex: 0 0 var(--max-w);
+      padding: var(--pad);
+      background: var(--bg);
+      overflow-y: auto;
+      overflow-x: auto;
+      border-right: 1px solid var(--border);
+    }
+    .card {
+      background: var(--card-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      margin-bottom: var(--pad);
+      /* apply 5% horizontal padding */
+      padding: var(--pad) 5%;
+      box-shadow: 0 2px 6px var(--shadow);
+    }
+    .card:last-child { margin-bottom: 0; }
+    .card h2 {
+      margin: 0 0 var(--pad) 0;
+      font-family: 'Roboto Slab', serif;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+    .item {
+      display: grid;
+      grid-template-columns: 40% 60%;
+      gap: 0.5rem;
+      align-items: start;
+      margin-bottom: var(--pad);
+    }
+    /* Vertical variant for tall content */
+    .item.vertical {
+      display: block;
+    }
+    .item.vertical .code,
+    .item.vertical .preview {
+      width: 100%;
+      margin-bottom: var(--pad);
+    }
+    
+    .item.vertical .code,
+    .item.vertical .preview {
+      width: 100%;
+      margin-bottom: var(--pad);
+    }
+    .code {
+      background: var(--code-bg);
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      padding: 0.5rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .preview {
+      background: var(--preview-bg);
+      padding: 0.5rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--fg);
+    }
+    .preview table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .preview th, .preview td {
+      border: 1px solid var(--border);
+      padding: 0.3em;
+      text-align: center;
+    }
+    .heading{
+        font-size: unset!important;
+        font-weight: unset!important;
+        color: var(--fg)!important;
+        margin: 0!important;
+    }
+    a { color: var(--accent); text-decoration: underline; }
+    em { font-style: italic; }
+    strong { font-weight: bold; }
+    del { text-decoration: line-through; }
+    ul, ol { margin: 0; padding-left: 1.2em; }
+    blockquote { margin: 0; padding-left: 0.75em; border-left: 2px solid var(--border); font-style: italic; color: #8b949e; }
+  </style>
+</head>
+<body>
+  <aside>
+    <!-- Headers -->
+    <div class="card">
+      <h2>Headers</h2>
+      <div class="item">
+        <div class="code"><code># H1</code></div>
+        <div class="preview"><h1 class="heading">H1</h1></div>
+      </div>
+      <div class="item">
+        <div class="code"><code>## H2</code></div>
+        <div class="preview"><h2 class="'heading" >H2</h2></div>
+      </div>
+      <div class="item">
+        <div class="code"><code>### H3</code></div>
+        <div class="preview"><h3 class="heading">H3</h3></div>
+      </div>
+    </div>
+    <!-- Text Formatting -->
+    <div class="card">
+      <h2>Text</h2>
+      <div class="item">
+        <div class="code"><code>*italic*</code></div>
+        <div class="preview"><em>italic</em></div>
+      </div>
+      <div class="item">
+        <div class="code"><code>**bold**</code></div>
+        <div class="preview"><strong>bold</strong></div>
+      </div>
+      <div class="item">
+        <div class="code"><code>~~strike~~</code></div>
+        <div class="preview"><del>strike</del></div>
+      </div>
+    </div>
+    <!-- Lists -->
+    <div class="card">
+      <h2>Lists</h2>
+      <div class="item">
+        <div class="code"><code>- item</code></div>
+        <div class="preview"><ul><li>item</li></ul></div>
+      </div>
+      <div class="item">
+        <div class="code"><code>1. item</code></div>
+        <div class="preview"><ol><li>item</li></ol></div>
+      </div>
+      <div class="item">
+        <div class="code"><code>  - nested</code></div>
+        <div class="preview"><ul><li><ul><li>nested</li></ul></li></ul></div>
+      </div>
+    </div>
+    <!-- Links -->
+    <div class="card">
+      <h2>Links</h2>
+      <div class="item vertical">
+        <div class="code"><code>[GitHub Repo](https://github.com/username/very-long-repo-name)</code></div>
+        <div class="preview"><a href="https://github.com/username/very-long-repo-name" target="_blank">GitHub Repo</a></div>
+      </div>
+    </div>
+    <!-- Images -->
+    <div class="card">
+      <h2>Images</h2>
+      <div class="item vertical">
+        <div class="code"><code>![AI Image](https://placehold.co/200x100?text=AI+Image)</code></div>
+        <div class="preview"><img src="https://placehold.co/200x100?text=AI+Image" alt="AI Image Example" style="display:block;margin:0 auto;width:100%;height:auto;"/></div>
+      </div>
+    </div>
+    <!-- Inline Code -->
+    <div class="card">
+      <h2>Inline Code</h2>
+      <div class="item">
+        <div class="code"><code>`inline`</code></div>
+        <div class="preview"><code>inline</code></div>
+      </div>
+    </div>
+    <!-- Code Block -->
+    <div class="card">
+      <h2>Code Block</h2>
+      <div class="item vertical">
+        <div class="code"><code>```js<br>console.log('Hi');<br>```</code></div>
+        <div class="preview"><pre style="margin:0;">console.log('Hi');</pre></div>
+      </div>
+    </div>
+    <!-- Blockquotes -->
+    <div class="card">
+      <h2>Blockquotes</h2>
+      <div class="item vertical">
+        <div class="code"><code>&gt; This is a quote</code></div>
+        <div class="preview"><blockquote>This is a quote</blockquote></div>
+      </div>
+    </div>
+    <!-- Tables -->
+    <div class="card">
+      <h2>Tables</h2>
+      <div class="item vertical">
+        <div class="code"><code>| A | B | C |<br>| - | - | - |<br>| 1 | 2 | 3 |</code></div>
+        <div class="preview">
+          <table>
+            <tr><th>A</th><th>B</th><th>C</th></tr>
+            <tr><td>1</td><td>2</td><td>3</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>

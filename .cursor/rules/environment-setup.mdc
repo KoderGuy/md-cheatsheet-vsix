@@ -1,0 +1,33 @@
+---
+description: When testing Kubernetes code
+globs: 
+alwaysApply: false
+---
+# 🔧 Environment Setup & Kubernetes Context
+
+## 🏗️ Consistent Development Environment
+
+### Kubernetes Context Access
+To access the Kubernetes context, activate the k8sdev.venv virtual environment:
+
+```bash
+source /Users/rchong/dev.local/k8sdev.venv/bin/activate
+```
+
+### Environment Requirements:
+- Use the consistent k8sdev.venv Python virtual environment
+- Ensure kubectl is configured with proper cluster context
+- Verify container registry access before building/pushing images
+- Test network connectivity to target Kubernetes clusters
+
+### Development Workflow:
+1. **Always activate virtual environment first**
+2. **Verify cluster connectivity** - `kubectl cluster-info`
+3. **Check current context** - `kubectl config current-context`
+4. **Validate permissions** - Test basic operations before proceeding
+
+### Common Environment Issues:
+- **Context switching** - Ensure correct cluster is selected
+- **Registry authentication** - Verify imagePullSecrets are current
+- **Network connectivity** - Test cluster access before deployment
+- **Virtual environment** - Always use k8sdev.venv for consistency 

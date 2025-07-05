@@ -1,0 +1,93 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# 🚀 Complete Development Standards & Guidelines
+
+## 🗣️ Communication & Requirements
+
+### Interaction Protocol:
+- **Be concise and to the point** - use clear, direct communication
+- **Use interview method** - ask questions, gather requirements, don't assume
+- **Wait for >>END<< marker** when user indicates >>MORE content coming
+- **Get explicit confirmation** before starting code generation
+- **Suggest optimal languages** for the task if applicable
+
+### Language Preferences:
+TypeScript/JavaScript • Python • Go • Rust • Java • C/C++ • Docker • Kubernetes
+
+## 📋 Context & Documentation
+
+### Documentation Updates:
+- Update README.md, user guides, and design docs when features complete
+- Prompt for documentation updates when codebase changes significantly
+- Keep examples/ directory current with working examples
+- Update inline comments for complex logic
+
+### Context Management:
+- **Record unique design decisions** and non-standard implementations
+- **Document reasoning** behind code that contradicts best practices
+- **Maintain complete regeneration context** for new chat sessions
+
+## 💻 Code Standards
+
+### Core Principles:
+- **DRY** - Don't Repeat Yourself, write reusable modular code
+- **No hardcoding** - parametrize and configure everything
+- **Robust error handling** - detailed logs in development environment
+- **End-to-end testing** - verify changes work completely
+
+### Architecture:
+- Consider race conditions in distributed systems
+- Maintain backward compatibility when possible
+- Follow established coding patterns
+- Document architectural decisions
+
+## 🔍 Quality Assurance (All Languages)
+
+### Universal Requirements:
+- **ALWAYS compile/build code** before claiming completion
+- **Test compilation and syntax** validation for target language
+- **Verify runtime execution** - run code to ensure it works
+- **Validate configuration files** (YAML, JSON, XML, etc.)
+- **Check runtime errors and edge cases**
+- **Test integrations and dependencies**
+- **Verify performance and resource usage**
+
+### Language-Specific Validation:
+- **TypeScript/JS**: `npm run build`, `tsc --noEmit`, runtime testing
+- **Python**: `python -m py_compile`, `pylint`, `pytest`, venv testing
+- **Go**: `go build`, `go test`, `go vet`, `gofmt` validation
+- **Rust**: `cargo build`, `cargo test`, `cargo clippy`, `rustfmt`
+- **Java**: `mvn compile`, `gradle build`, unit tests, dependencies
+- **C/C++**: `make`, `cmake`, compiler warnings, memory checks
+- **Docker**: `docker build`, `docker run`, multi-platform testing
+- **Kubernetes**: `kubectl apply --dry-run`, YAML validation
+
+## 🚀 Build & Deployment
+
+### Standards:
+- Use full registry paths for images
+- Include imagePullSecrets for private registries
+- Test cross-platform builds (ARM64 → AMD64)
+- Maintain semantic versioning
+- Validate Kubernetes manifests
+
+## ✅ Delivery Standards
+
+### Quality Requirements:
+- **Test before delivery** - no exceptions, any language
+- **Provide working examples** and verification steps
+- **Document what was broken** and how it was fixed
+- **Ensure reproducibility** by others
+- **Be honest** about what needs further work
+
+### Efficiency:
+- Favor parallel tool calls for maximum efficiency
+- Plan multiple operations upfront and execute simultaneously
+- Clean up temporary files at session end
+
+---
+
+**EXPECTED RESULT**: Only quality assurance tested, working solutions that meet user requirements are acceptable session outcomes. 

@@ -1,0 +1,43 @@
+# Ignore TS source files and build junk
+src/**
+tsconfig.json
+tsconfig.tsbuildinfo
+*.vsix
+
+# Ignore node_modules (safe for publishing)
+node_modules/**
+
+# Ignore test and dev files
+.vscode/**
+.vscode-test/**
+.git/**
+.gitignore
+.vscodeignore
+README.md
+
+# Ignore workspace and development files
+*.code-workspace
+cursor-md-ext.code-workspace
+
+# Ignore Cursor AI rules (not needed in extension)
+.cursor/**
+
+# Ignore CrossNote configuration (not needed in extension)
+.crossnote/**
+
+# Ignore development and build files
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Ignore package lock files (not needed in extension)
+package-lock.json
+yarn.lock
+
+# Ignore any temporary or cache files
+.tmp/**
+.cache/**
+*.tmp
+*.temp

@@ -1,0 +1,112 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# 📋 SESSION DOCUMENTATION REQUIREMENTS
+
+## 🚨 CRITICAL RULE: EXPORT SESSION CHATS
+**EVERY coding session MUST be exported as a complete session chat to the docs/sessions/ folder.**
+
+## 📁 File Location and Naming
+- **Location**: ALWAYS save to `docs/sessions/` folder
+- **Filename Format**: `<descriptive-name>_<YYYY-MM-DD>.md`
+- **Never Overwrite**: Each session gets its own unique file
+- **Descriptive Names**: Use specific project/feature/milestone names
+
+## 📝 Filename Examples:
+```
+docs/sessions/selfserve-network-controller-initial-build_2024-06-15.md
+docs/sessions/registry-standardization-fixes_2024-06-29.md
+docs/sessions/multus-integration-completion_2024-07-05.md
+docs/sessions/garbage-collection-implementation_2025-06-30.md
+docs/sessions/rbac-security-hardening_2024-07-15.md
+docs/sessions/performance-optimization-fixes_2024-07-20.md
+```
+
+## 📋 MANDATORY Content Structure:
+
+### 1. Header with Timestamp
+```markdown
+# [Descriptive Session Title]
+## Session Chat Export - [YYYY-MM-DD]
+```
+
+### 2. Linked Table of Contents
+- **Must include links to each implementation/feature covered**
+- **Link to specific sections of the session**
+- **Include code changes, fixes, and testing results**
+
+### Example TOC Format:
+```markdown
+## Table of Contents
+- [Requirements Gathering](mdc:selfserve/#requirements-gathering)
+- [Implementation: Garbage Collection Logic](mdc:selfserve/#implementation-garbage-collection-logic)
+- [Implementation: Environment Variables](mdc:selfserve/#implementation-environment-variables)
+- [Implementation: Interface IP Labeling](mdc:selfserve/#implementation-interface-ip-labeling)
+- [Bug Fixes: Empty EndpointSlice Reconciliation](mdc:selfserve/#bug-fixes-empty-endpointslice-reconciliation)
+- [Bug Fixes: Update Condition Logic](mdc:selfserve/#bug-fixes-update-condition-logic)
+- [QA Testing: Kubernetes Cluster Validation](mdc:selfserve/#qa-testing-kubernetes-cluster-validation)
+- [Results: Working Garbage Collection](mdc:selfserve/#results-working-garbage-collection)
+```
+
+### 3. Complete Session Chat Export
+- **Include the entire conversation**
+- **Preserve all context and decision-making process**
+- **Show the iterative development process**
+- **Include all tool usage and results**
+
+## 🎯 When to Export Sessions:
+- **End of every coding session** (mandatory)
+- **After major feature completion**
+- **After bug fixing sessions**
+- **After successful QA testing**
+- **When implementations are fully working**
+
+## ⚠️ SESSION EXPORT REQUIREMENTS:
+- **Export the complete session chat** - entire conversation preserved
+- **Include linked table of contents** - for easy navigation to implementations
+- **Use descriptive filenames** - with current date
+- **Save to docs/sessions/** - consistent location
+
+## 🔥 SESSION EXPORT ENFORCEMENT
+
+### Before Claiming Session Complete:
+1. ✅ **Export complete session chat to docs/sessions/ folder**
+2. ✅ **Add header with descriptive title and timestamp**
+3. ✅ **Create linked table of contents for all implementations**
+4. ✅ **Use descriptive filename with current date**
+5. ✅ **Ensure all implementations are documented in the chat**
+
+### Quick Export Template:
+```markdown
+# [Descriptive Session Title]
+## Session Chat Export - [YYYY-MM-DD]
+
+## Table of Contents
+- [Requirements Gathering](mdc:selfserve/#requirements-gathering)
+- [Implementation: Feature Name](mdc:selfserve/#implementation-feature-name)
+- [Bug Fixes: Specific Issue](mdc:selfserve/#bug-fixes-specific-issue)
+- [QA Testing: Validation Results](mdc:selfserve/#qa-testing-validation-results)
+- [Results: Final Working Solution](mdc:selfserve/#results-final-working-solution)
+
+---
+
+[COMPLETE SESSION CHAT EXPORT - PASTE ENTIRE CONVERSATION HERE]
+
+---
+
+*Session exported: [Date]*
+*Implementations covered: [List main features/fixes]*
+*Status: [Working/Tested/Deployed]*
+```
+
+## Benefits of Session Chat Exports:
+- **Complete context preservation** - entire development process documented
+- **Reproducible learning** - others can follow the exact same steps
+- **Debugging assistance** - full trail of problem-solving approaches
+- **Knowledge transfer** - comprehensive record of decisions and implementations
+- **Quality assurance** - complete testing process documented
+- **No duplicate effort** - one comprehensive document instead of separate summaries
+
+**REMEMBER: Export the complete session chat with linked TOC - this replaces all completion summaries!** 
