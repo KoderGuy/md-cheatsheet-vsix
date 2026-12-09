@@ -54,7 +54,7 @@ async function buildIdeTarget() {
     treeShaking: true,
   });
 
-  // 3. Also refresh standalone res/cheatsheet.html for quick browser inspection
+  // 3. Also output standalone dist/cheatsheet.html for quick browser inspection
   const standaloneResult = await esbuild.build({
     entryPoints: [path.join(rootDir, 'src/shared/standaloneClient.ts')],
     bundle: true,
@@ -74,9 +74,9 @@ async function buildIdeTarget() {
       canInsert: false,
     })
   );
-  fs.writeFileSync(path.join(rootDir, 'res/cheatsheet.html'), standaloneHtml, 'utf8');
+  fs.writeFileSync(path.join(rootDir, 'dist/cheatsheet.html'), standaloneHtml, 'utf8');
 
-  console.log('[build] IDE build complete -> dist/extension.js, dist/webviewClient.js, res/cheatsheet.html');
+  console.log('[build] IDE build complete -> dist/extension.js, dist/webviewClient.js, dist/cheatsheet.html');
 }
 
 async function buildTempRenderModule() {
