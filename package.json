@@ -1,15 +1,22 @@
 {
-  "name": "cursor-md-ext",
-  "version": "1.0.0",
-  "description": "cheatsheet and other helper functions",
+  "name": "antigravity-md-cheatsheet",
+  "displayName": "Antigravity Markdown Cheatsheet",
+  "version": "2.1.0",
+  "description": "Interactive Markdown syntax cheatsheet with live previews, click-to-insert, search, and an eye-friendly CSS styling engine — built for Antigravity IDE and Antigravity App.",
   "keywords": [
     "markdown",
-    "cursor",
-    "extensions",
-    "vcode",
-    "cheatsheet"
+    "antigravity",
+    "vscode",
+    "cheatsheet",
+    "mcp-app",
+    "css-styling"
   ],
-  "publisher": "Koderguy",  
+  "categories": [
+    "Other",
+    "Snippets",
+    "Formatters"
+  ],
+  "publisher": "Koderguy",
   "homepage": "https://github.com/Koderguy/cursor-md-ext#readme",
   "bugs": {
     "url": "https://github.com/Koderguy/cursor-md-ext/issues"
@@ -19,33 +26,77 @@
     "url": "git+https://github.com/Koderguy/cursor-md-ext.git"
   },
   "engines": {
-    "vscode": "^1.99.0"
+    "vscode": "^1.85.0"
   },
   "activationEvents": [
-    "onView:cheatsheetView",
     "onLanguage:markdown"
   ],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "cheatsheetView.focus",
-        "title": "Focus Markdown Cheatsheet View"
+        "command": "antigravityMd.openCheatsheet",
+        "title": "Antigravity MD: Open Markdown Cheatsheet"
+      },
+      {
+        "command": "antigravityMd.copyPreviewCss",
+        "title": "Antigravity MD: Copy Eye-Friendly Markdown CSS"
+      },
+      {
+        "command": "antigravityMd.installAntigravityPlugin",
+        "title": "Antigravity MD: Install Plugin (Workspace or Global)"
+      },
+      {
+        "command": "antigravityMd.uninstallAntigravityPlugin",
+        "title": "Antigravity MD: Uninstall Plugin (Workspace or Global)"
       }
     ],
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "antigravityMd.mcpProvider",
+        "label": "Antigravity Markdown Cheatsheet"
+      }
+    ],
+    "configuration": {
+      "title": "Antigravity Markdown Cheatsheet",
+      "properties": {
+        "antigravityMd.promptOnMarkdownOpen": {
+          "type": "boolean",
+          "default": true,
+          "description": "Prompt once per session to open the Markdown Cheatsheet sidebar when you open a Markdown file."
+        },
+        "antigravityMd.promptAntigravityPluginInstall": {
+          "type": "boolean",
+          "default": true,
+          "description": "Offer a one-click prompt to install or update the bundled Antigravity App plugin when Antigravity is detected on this machine."
+        },
+        "antigravityMd.stylePreset": {
+          "type": "string",
+          "default": "eye-friendly",
+          "enum": [
+            "eye-friendly",
+            "default",
+            "warm-paper",
+            "compact",
+            "high-contrast"
+          ],
+          "description": "Default visual style preset for the Markdown Cheatsheet and exported CSS."
+        }
+      }
+    },
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "markdownHelper",
+          "id": "antigravityMdHelper",
           "title": "MD Cheatsheet",
           "icon": "res/icon.svg"
         }
       ]
     },
     "views": {
-      "markdownHelper": [
+      "antigravityMdHelper": [
         {
-          "id": "cheatsheetView",
+          "id": "antigravityMd.cheatsheetView",
           "name": "Markdown Cheatsheet",
           "type": "webview"
         }
@@ -53,16 +104,33 @@
     }
   },
   "scripts": {
-    "vscode:prepublish": "tsc -p ./"
+    "version:show": "sh tools/semver/semver.sh --file .semver.state show --tag",
+    "version:verify": "sh tools/semver/semver.sh --file .semver.state verify",
+    "version:sync": "node scripts/sync-version.mjs",
+    "version:bump:patch": "node scripts/sync-version.mjs --bump patch",
+    "version:bump:minor": "node scripts/sync-version.mjs --bump minor",
+    "version:bump:major": "node scripts/sync-version.mjs --bump major",
+    "test:semver": "sh tools/semver/test_semver.sh",
+    "typecheck": "node scripts/sync-version.mjs && tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "build:ide": "node scripts/build.mjs --ide",
+    "build:plugin": "node scripts/build.mjs --plugin",
+    "vscode:prepublish": "node scripts/build.mjs --no-bump",
+    "package:vsix": "node scripts/package-vsix.mjs"
   },
   "license": "ISC",
   "author": "Richard Chong",
   "type": "commonjs",
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.2"
+  },
   "devDependencies": {
-    "@tsconfig/node22": "^22.0.2",
     "@types/node": "^22.13.10",
-    "@types/vscode": "1.99.0",
-    "typescript": "^5.8.3",
-    "@vscode/vsce": "^3.6.0"
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.6.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.3"
   }
 }

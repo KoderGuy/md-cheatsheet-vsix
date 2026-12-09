@@ -1,0 +1,17 @@
+{
+  "name": "md-cheatsheet",
+  "displayName": "Markdown Cheatsheet",
+  "version": "2.1.0",
+  "description": "Interactive Markdown syntax cheatsheet with live visual previews, instant search, one-click copy, and an eye-friendly CSS styling engine.",
+  "logo": "assets/logo.svg",
+  "author": "Richard Chong",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Koderguy/cursor-md-ext"
+  },
+  "suggestedPrompts": [
+    "Open the interactive Markdown cheatsheet",
+    "Show me Markdown syntax for tables and callouts",
+    "Generate an eye-friendly CSS stylesheet for my Markdown previews"
+  ]
+}

@@ -83,13 +83,13 @@ web_modules/
 .cache
 .parcel-cache
 
-# Next.js build output
-.next
-out
-
-# Nuxt.js build / generate output
-.nuxt
+# Build outputs
 dist
+plugin/dist
+*.vsix
+
+# Local workspace plugin test deploy
+.agents/plugins/md-cheatsheet/
 
 # Gatsby files
 .cache/

@@ -1,43 +1,30 @@
-# Ignore TS source files and build junk
+# Source and build scripts (outputs are bundled in dist/ and plugin/dist/)
 src/**
+scripts/**
+tools/**
+Makefile
+.semver.state
+dist/*.map
+res/cheatsheet.html
 tsconfig.json
 tsconfig.tsbuildinfo
 *.vsix
 
-# Ignore node_modules (safe for publishing)
+# Dependencies (extension is bundled with esbuild)
 node_modules/**
 
-# Ignore test and dev files
+# Dev & workspace files
 .vscode/**
 .vscode-test/**
 .git/**
 .gitignore
 .vscodeignore
-README.md
-
-# Ignore workspace and development files
-*.code-workspace
-cursor-md-ext.code-workspace
-
-# Ignore Cursor AI rules (not needed in extension)
 .cursor/**
-
-# Ignore CrossNote configuration (not needed in extension)
 .crossnote/**
-
-# Ignore development and build files
-.DS_Store
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Ignore package lock files (not needed in extension)
+*.code-workspace
 package-lock.json
 yarn.lock
-
-# Ignore any temporary or cache files
+.DS_Store
+*.log
 .tmp/**
 .cache/**
-*.tmp
-*.temp

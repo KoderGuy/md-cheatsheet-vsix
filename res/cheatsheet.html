@@ -1,227 +1,733 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Markdown Cheatsheet Sidebar (Dark)</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto+Slab:wght@500&display=swap" rel="stylesheet"/>
-  <style>
-    
-    :root {
-      --bg: #181a1f;
-      --fg: #e4e6eb;
-      --accent: #9cdcfe;
-      --max-w: 280px;
-      --pad: 0.75rem;
-      --card-bg: #21252b;
-      --border: #2f333d;
-      --shadow: rgba(0,0,0,0.6);
-      --code-bg: #1e1e24;
-      --preview-bg: #2b2d32;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: 'Inter', sans-serif;
-      color: var(--fg);
-      background: var(--bg);
-      display: flex;
-      height: 100vh;
-      /* allow horizontal overflow on the body */
-      overflow-x: auto;
-      overflow-y: hidden;
-    }
-    aside {
-      flex: 0 0 var(--max-w);
-      padding: var(--pad);
-      background: var(--bg);
-      overflow-y: auto;
-      overflow-x: auto;
-      border-right: 1px solid var(--border);
-    }
-    .card {
-      background: var(--card-bg);
-      border-left: 3px solid var(--accent);
-      border-radius: 6px;
-      margin-bottom: var(--pad);
-      /* apply 5% horizontal padding */
-      padding: var(--pad) 5%;
-      box-shadow: 0 2px 6px var(--shadow);
-    }
-    .card:last-child { margin-bottom: 0; }
-    .card h2 {
-      margin: 0 0 var(--pad) 0;
-      font-family: 'Roboto Slab', serif;
-      font-size: 1rem;
-      color: var(--accent);
-    }
-    .item {
-      display: grid;
-      grid-template-columns: 40% 60%;
-      gap: 0.5rem;
-      align-items: start;
-      margin-bottom: var(--pad);
-    }
-    /* Vertical variant for tall content */
-    .item.vertical {
-      display: block;
-    }
-    .item.vertical .code,
-    .item.vertical .preview {
-      width: 100%;
-      margin-bottom: var(--pad);
-    }
-    
-    .item.vertical .code,
-    .item.vertical .preview {
-      width: 100%;
-      margin-bottom: var(--pad);
-    }
-    .code {
-      background: var(--code-bg);
-      font-family: 'Courier New', monospace;
-      font-size: 0.85rem;
-      padding: 0.5rem;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      overflow-x: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-    .preview {
-      background: var(--preview-bg);
-      padding: 0.5rem;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      font-size: 0.9rem;
-      color: var(--fg);
-    }
-    .preview table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    .preview th, .preview td {
-      border: 1px solid var(--border);
-      padding: 0.3em;
-      text-align: center;
-    }
-    .heading{
-        font-size: unset!important;
-        font-weight: unset!important;
-        color: var(--fg)!important;
-        margin: 0!important;
-    }
-    a { color: var(--accent); text-decoration: underline; }
-    em { font-style: italic; }
-    strong { font-weight: bold; }
-    del { text-decoration: line-through; }
-    ul, ol { margin: 0; padding-left: 1.2em; }
-    blockquote { margin: 0; padding-left: 0.75em; border-left: 2px solid var(--border); font-style: italic; color: #8b949e; }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  
+  <title>Antigravity Markdown Cheatsheet</title>
+  <style>:root{color-scheme:light dark;--surface-bg-light: #f8fafc;--surface-bg-dark: #181a1f;--card-bg-light: #ffffff;--card-bg-dark: #21252c;--code-bg-light: #f1f5f9;--code-bg-dark: #14171d;--preview-bg-light: #f9fafb;--preview-bg-dark: #262b34;--fg-light: #1e293b;--fg-dark: #e2e8f0;--muted-light: #475569;--muted-dark: #94a3b8;--border-light: #cbd5e1;--border-dark: #333a47;--surface-bg: var(--color-background-primary, var(--vscode-sideBar-background, var(--surface-bg-light)));--card-bg: var(--color-background-secondary, var(--vscode-editor-background, var(--card-bg-light)));--code-bg: var(--color-background-tertiary, var(--vscode-textCodeBlock-background, var(--code-bg-light)));--preview-bg: var(--color-background-secondary, var(--vscode-editorWidget-background, var(--preview-bg-light)));--fg: var(--color-text-primary, var(--vscode-foreground, var(--fg-light)));--muted: var(--color-text-secondary, var(--vscode-descriptionForeground, var(--muted-light)));--border: var(--color-border-primary, var(--vscode-panel-border, var(--border-light)));--accent-light: #2563eb;--accent-dark: #7dd3fc;--accent: var(--vscode-textLink-foreground, var(--accent-light));--user-font-size: 14px;--user-line-height: 1.65;--user-font-family: var(--font-sans, var(--vscode-font-family, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));--mono-font: var(--vscode-editor-font-family, ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace);--card-pad: .75rem;--item-gap: .6rem;--radius: 8px}@media(prefers-color-scheme:dark){:root{--surface-bg: var(--color-background-primary, var(--vscode-sideBar-background, var(--surface-bg-dark)));--card-bg: var(--color-background-secondary, var(--vscode-editor-background, var(--card-bg-dark)));--code-bg: var(--color-background-tertiary, var(--vscode-textCodeBlock-background, var(--code-bg-dark)));--preview-bg: var(--color-background-secondary, var(--vscode-editorWidget-background, var(--preview-bg-dark)));--fg: var(--color-text-primary, var(--vscode-foreground, var(--fg-dark)));--muted: var(--color-text-secondary, var(--vscode-descriptionForeground, var(--muted-dark)));--border: var(--color-border-primary, var(--vscode-panel-border, var(--border-dark)));--accent: var(--vscode-textLink-foreground, var(--accent-dark))}}html[data-theme=dark],body.vscode-dark,body.vscode-high-contrast{color-scheme:dark;--accent: var(--accent-dark)}html[data-theme=light],body.vscode-light,body.vscode-high-contrast-light{color-scheme:light;--accent: var(--accent-light)}html[data-soft-contrast=true]{--surface-bg: light-dark(#f6f8fa, #1a1d24);--card-bg: light-dark(#fcfdff, #22262f);--preview-bg: light-dark(#f8fafc, #272c37);--code-bg: light-dark(#eef2f7, #161920);--fg: light-dark(#283241, #d8dee9);--muted: light-dark(#526074, #9aa5b8);--border: light-dark(#d8e0ea, #343b4a)}html[data-preset=warm-paper]{--surface-bg: light-dark(#f6f1e7, #1e1b17);--card-bg: light-dark(#fbf8f1, #27231e);--preview-bg: light-dark(#f8f3e9, #2d2822);--code-bg: light-dark(#efe7d8, #191612);--fg: light-dark(#332b22, #e6dfd3);--muted: light-dark(#645749, #aba08e);--border: light-dark(#dfd4c0, #3e372e)}html[data-preset=compact]{--card-pad: .55rem;--item-gap: .45rem;--radius: 6px}html[data-preset=high-contrast]{--border: light-dark(#475569, #94a3b8);--fg: light-dark(#0f172a, #ffffff);--muted: light-dark(#334155, #cbd5e1)}html[data-accent-custom=true]{--accent: light-dark(var(--accent-light), var(--accent-dark))}*,*:before,*:after{box-sizing:border-box}html,body{margin:0;padding:0;height:100%;background:var(--surface-bg);color:var(--fg);font-family:var(--user-font-family);font-size:var(--user-font-size);line-height:var(--user-line-height);accent-color:var(--accent)}.cheatsheet-root{container-type:inline-size;display:flex;flex-direction:column;min-height:100%;width:100%}.toolbar{position:sticky;top:0;z-index:10;background:var(--surface-bg);border-bottom:1px solid var(--border);padding:.6rem .75rem;display:flex;flex-direction:column;gap:.5rem}.toolbar-row{display:flex;align-items:center;gap:.45rem}.search-wrap{position:relative;flex:1;min-width:0}.search-input{width:100%;padding:.42rem 1.8rem .42rem .65rem;border-radius:6px;border:1px solid var(--border);background:var(--card-bg);color:var(--fg);font-family:inherit;font-size:.88rem;outline:none}.search-input:focus-visible{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 28%,transparent)}.search-clear{position:absolute;right:.3rem;top:50%;transform:translateY(-50%);border:none;background:transparent;color:var(--muted);cursor:pointer;padding:.15rem .35rem;border-radius:4px;font-size:.85rem;line-height:1}.search-clear:hover{color:var(--fg);background:var(--code-bg)}.search-clear[hidden]{display:none}.icon-btn{display:inline-flex;align-items:center;gap:.3rem;padding:.4rem .6rem;border-radius:6px;border:1px solid var(--border);background:var(--card-bg);color:var(--fg);font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap}.icon-btn:hover{border-color:var(--accent)}.icon-btn[aria-expanded=true]{border-color:var(--accent);background:color-mix(in oklab,var(--accent) 14%,var(--card-bg))}.icon-btn:focus-visible,.chip:focus-visible,.mini-btn:focus-visible,.swatch-btn:focus-visible,.seg-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.chips{display:flex;flex-wrap:nowrap;gap:.35rem;overflow-x:auto;padding-bottom:.15rem;scrollbar-width:thin}.chip{flex:0 0 auto;padding:.22rem .55rem;border-radius:999px;border:1px solid var(--border);background:var(--card-bg);color:var(--muted);font-family:inherit;font-size:.78rem;font-weight:500;cursor:pointer}.chip:hover{color:var(--fg);border-color:var(--accent)}.chip[aria-pressed=true]{background:color-mix(in oklab,var(--accent) 16%,var(--card-bg));border-color:var(--accent);color:var(--fg);font-weight:600}.style-drawer{border-top:1px solid var(--border);padding-top:.6rem;display:flex;flex-direction:column;gap:.55rem}.style-drawer[hidden]{display:none}.style-section-label{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:.25rem}.preset-row{display:flex;flex-wrap:wrap;gap:.3rem}.style-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.55rem .75rem}.control-group{display:flex;flex-direction:column;gap:.25rem}.control-header{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--muted)}.control-val{font-family:var(--mono-font);color:var(--fg);font-size:.75rem}.control-group input[type=range]{width:100%;margin:0;cursor:pointer}.seg-row{display:inline-flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;background:var(--card-bg)}.seg-btn{flex:1;border:none;border-right:1px solid var(--border);background:transparent;color:var(--muted);font-family:inherit;font-size:.76rem;padding:.26rem .45rem;cursor:pointer}.seg-btn:last-child{border-right:none}.seg-btn[aria-pressed=true]{background:color-mix(in oklab,var(--accent) 18%,var(--card-bg));color:var(--fg);font-weight:600}.swatch-row{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}.swatch-btn{width:24px;height:24px;border-radius:999px;border:2px solid var(--border);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:.7rem;font-weight:700;padding:0}.swatch-btn[aria-pressed=true]{border-color:var(--fg);transform:scale(1.08)}.style-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;padding-top:.25rem;border-top:1px dashed var(--border)}.checkbox-label{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;color:var(--fg);cursor:pointer}.style-actions{display:flex;align-items:center;gap:.35rem}.cards-wrap{padding:.75rem;display:grid;grid-template-columns:1fr;gap:.8rem;align-items:start}@container (min-width: 740px){.cards-wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}.card{container-type:inline-size;background:var(--card-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--radius);padding:var(--card-pad)}.card[hidden]{display:none}.card-title{margin:0 0 .6rem;font-size:.92rem;font-weight:700;color:var(--accent);display:flex;align-items:center;justify-content:space-between}.card-count{font-size:.72rem;font-weight:500;color:var(--muted)}.item{display:flex;flex-direction:column;gap:.35rem;padding:.5rem 0;border-top:1px solid color-mix(in oklab,var(--border) 60%,transparent)}.item:first-of-type{border-top:none;padding-top:0}.item:last-of-type{padding-bottom:0}.item[hidden]{display:none}.item-header{display:flex;align-items:center;justify-content:space-between;gap:.4rem}.item-label{font-size:.78rem;font-weight:600;color:var(--muted)}.item-actions{display:inline-flex;align-items:center;gap:.25rem}.mini-btn{border:1px solid var(--border);background:var(--surface-bg);color:var(--fg);border-radius:5px;padding:.14rem .45rem;font-family:inherit;font-size:.72rem;font-weight:500;cursor:pointer}.mini-btn:hover{border-color:var(--accent)}.mini-btn.primary{border-color:color-mix(in oklab,var(--accent) 55%,var(--border))}.item-body{display:grid;grid-template-columns:1fr;gap:var(--item-gap);align-items:stretch}@container (min-width: 340px){html[data-layout=auto] .item:not(.prefer-vertical) .item-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}html[data-layout=side-by-side] .item .item-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}html[data-layout=stacked] .item .item-body{grid-template-columns:1fr}.syntax-box{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:.45rem .55rem;font-family:var(--mono-font);font-size:.82em;line-height:1.45;white-space:pre-wrap;word-break:break-word;margin:0;cursor:pointer;color:var(--fg)}.syntax-box:hover{border-color:var(--accent)}.preview-box{background:var(--preview-bg);border:1px solid var(--border);border-radius:6px;padding:.45rem .6rem;color:var(--fg);overflow-x:auto;min-width:0}.preview-box .md-h1{font-size:1.45em;font-weight:700;margin:0;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:.15em}.preview-box .md-h2{font-size:1.25em;font-weight:700;margin:0;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:.12em}.preview-box .md-h3{font-size:1.1em;font-weight:600;margin:0;line-height:1.3}.preview-box .md-h4{font-size:.98em;font-weight:600;margin:0;line-height:1.3;color:var(--muted)}.preview-box .md-inline-code{background:var(--code-bg);border:1px solid var(--border);border-radius:4px;padding:.08em .35em;font-family:var(--mono-font);font-size:.86em}.preview-box .md-kbd{display:inline-block;padding:.05em .38em;font-family:var(--mono-font);font-size:.82em;border:1px solid var(--border);border-bottom-width:2px;border-radius:4px;background:var(--card-bg)}.preview-box .md-list{margin:0;padding-left:1.25em}.preview-box .md-tasks{list-style:none;margin:0;padding:0}.preview-box .md-tasks li{display:flex;align-items:center;gap:.4rem}.preview-box .md-link{color:var(--accent);text-decoration:underline;text-underline-offset:2px}.preview-box .md-img{display:block;max-width:100%;height:auto;border-radius:6px;margin:0 auto}.preview-box .md-pre{margin:0;padding:.45rem .55rem;background:var(--code-bg);border-radius:5px;font-family:var(--mono-font);font-size:.82em;overflow-x:auto}.preview-box .md-diff .diff-del{color:light-dark(#b91c1c,#fca5a5)}.preview-box .md-diff .diff-add{color:light-dark(#15803d,#86efac)}.preview-box .md-hr{border:0;border-top:1px solid var(--border);margin:.55rem 0}.preview-box .md-quote{margin:0;padding:.25rem .65rem;border-left:3px solid var(--accent);color:var(--muted);font-style:italic}.preview-box .md-quote .md-quote{margin-top:.3rem}.preview-box .md-callout{padding:.4rem .6rem;border-left:3px solid var(--accent);border-radius:0 5px 5px 0;background:var(--code-bg);font-size:.9em}.preview-box .md-callout-title{font-weight:700;margin-bottom:.15rem;color:var(--accent)}.preview-box .md-callout-warn{border-left-color:light-dark(#b45309,#fbbf24)}.preview-box .md-callout-warn .md-callout-title{color:light-dark(#b45309,#fbbf24)}.preview-box .md-table{width:100%;border-collapse:collapse;font-size:.88em}.preview-box .md-table th,.preview-box .md-table td{border:1px solid var(--border);padding:.25rem .45rem}.preview-box .md-table th{background:var(--code-bg);font-weight:600}.preview-box .md-fn{color:var(--accent);font-weight:600}.preview-box .md-fn-note{margin-top:.35rem;padding-top:.25rem;border-top:1px dashed var(--border);font-size:.8em;color:var(--muted)}.preview-box .md-details summary{cursor:pointer;font-weight:600}.preview-box .md-details p{margin:.3rem 0 0;color:var(--muted)}.empty-state{text-align:center;padding:2rem 1rem;color:var(--muted);font-size:.9rem}.empty-state[hidden]{display:none}.status-bar{margin-top:auto;padding:.4rem .75rem;border-top:1px solid var(--border);font-size:.75rem;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:.5rem}.toast{position:fixed;bottom:.9rem;right:.9rem;padding:.45rem .75rem;border-radius:6px;background:var(--card-bg);color:var(--fg);border:1px solid var(--accent);box-shadow:0 4px 14px #00000038;font-size:.8rem;font-weight:600;opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .14s ease,transform .14s ease;z-index:30}.toast.visible{opacity:1;transform:translateY(0)}@media(forced-colors:active){.card,.syntax-box,.preview-box,.icon-btn,.chip,.mini-btn,.search-input,.toast{border:1px solid CanvasText}.card{border-left:3px solid Highlight}.chip[aria-pressed=true],.seg-btn[aria-pressed=true]{outline:2px solid Highlight}}</style>
 </head>
 <body>
-  <aside>
-    <!-- Headers -->
-    <div class="card">
-      <h2>Headers</h2>
-      <div class="item">
-        <div class="code"><code># H1</code></div>
-        <div class="preview"><h1 class="heading">H1</h1></div>
+  
+  <div class="cheatsheet-root">
+    <header class="toolbar">
+      <div class="toolbar-row">
+        <div class="search-wrap">
+          <input id="md-search" class="search-input" type="search" placeholder="Filter syntax… (press /)" aria-label="Filter Markdown syntax" autocomplete="off" />
+          <button id="md-search-clear" type="button" class="search-clear" aria-label="Clear filter" hidden>✕</button>
+        </div>
+        <button id="md-style-toggle" type="button" class="icon-btn" aria-expanded="false" aria-controls="md-style-drawer">
+          <span aria-hidden="true">Aa</span>
+          <span>Style</span>
+        </button>
       </div>
-      <div class="item">
-        <div class="code"><code>## H2</code></div>
-        <div class="preview"><h2 class="'heading" >H2</h2></div>
-      </div>
-      <div class="item">
-        <div class="code"><code>### H3</code></div>
-        <div class="preview"><h3 class="heading">H3</h3></div>
-      </div>
-    </div>
-    <!-- Text Formatting -->
-    <div class="card">
-      <h2>Text</h2>
-      <div class="item">
-        <div class="code"><code>*italic*</code></div>
-        <div class="preview"><em>italic</em></div>
-      </div>
-      <div class="item">
-        <div class="code"><code>**bold**</code></div>
-        <div class="preview"><strong>bold</strong></div>
-      </div>
-      <div class="item">
-        <div class="code"><code>~~strike~~</code></div>
-        <div class="preview"><del>strike</del></div>
-      </div>
-    </div>
-    <!-- Lists -->
-    <div class="card">
-      <h2>Lists</h2>
-      <div class="item">
-        <div class="code"><code>- item</code></div>
-        <div class="preview"><ul><li>item</li></ul></div>
-      </div>
-      <div class="item">
-        <div class="code"><code>1. item</code></div>
-        <div class="preview"><ol><li>item</li></ol></div>
-      </div>
-      <div class="item">
-        <div class="code"><code>  - nested</code></div>
-        <div class="preview"><ul><li><ul><li>nested</li></ul></li></ul></div>
-      </div>
-    </div>
-    <!-- Links -->
-    <div class="card">
-      <h2>Links</h2>
-      <div class="item vertical">
-        <div class="code"><code>[GitHub Repo](https://github.com/username/very-long-repo-name)</code></div>
-        <div class="preview"><a href="https://github.com/username/very-long-repo-name" target="_blank">GitHub Repo</a></div>
-      </div>
-    </div>
-    <!-- Images -->
-    <div class="card">
-      <h2>Images</h2>
-      <div class="item vertical">
-        <div class="code"><code>![AI Image](https://placehold.co/200x100?text=AI+Image)</code></div>
-        <div class="preview"><img src="https://placehold.co/200x100?text=AI+Image" alt="AI Image Example" style="display:block;margin:0 auto;width:100%;height:auto;"/></div>
-      </div>
-    </div>
-    <!-- Inline Code -->
-    <div class="card">
-      <h2>Inline Code</h2>
-      <div class="item">
-        <div class="code"><code>`inline`</code></div>
-        <div class="preview"><code>inline</code></div>
-      </div>
-    </div>
-    <!-- Code Block -->
-    <div class="card">
-      <h2>Code Block</h2>
-      <div class="item vertical">
-        <div class="code"><code>```js<br>console.log('Hi');<br>```</code></div>
-        <div class="preview"><pre style="margin:0;">console.log('Hi');</pre></div>
-      </div>
-    </div>
-    <!-- Blockquotes -->
-    <div class="card">
-      <h2>Blockquotes</h2>
-      <div class="item vertical">
-        <div class="code"><code>&gt; This is a quote</code></div>
-        <div class="preview"><blockquote>This is a quote</blockquote></div>
-      </div>
-    </div>
-    <!-- Tables -->
-    <div class="card">
-      <h2>Tables</h2>
-      <div class="item vertical">
-        <div class="code"><code>| A | B | C |<br>| - | - | - |<br>| 1 | 2 | 3 |</code></div>
-        <div class="preview">
-          <table>
-            <tr><th>A</th><th>B</th><th>C</th></tr>
-            <tr><td>1</td><td>2</td><td>3</td></tr>
-          </table>
+
+      <nav class="chips" aria-label="Markdown categories">
+        <button type="button" class="chip" data-category="all" aria-pressed="true">All</button><button type="button" class="chip" data-category="headings" aria-pressed="false">Headings</button><button type="button" class="chip" data-category="text" aria-pressed="false">Text</button><button type="button" class="chip" data-category="lists" aria-pressed="false">Lists</button><button type="button" class="chip" data-category="links" aria-pressed="false">Links</button><button type="button" class="chip" data-category="code" aria-pressed="false">Code</button><button type="button" class="chip" data-category="quotes" aria-pressed="false">Quotes</button><button type="button" class="chip" data-category="tables" aria-pressed="false">Tables</button><button type="button" class="chip" data-category="extended" aria-pressed="false">Extended</button>
+      </nav>
+
+      <div id="md-style-drawer" class="style-drawer" hidden>
+        <div>
+          <div class="style-section-label">Eye-Friendly Presets</div>
+          <div class="preset-row"><button type="button" class="chip preset-btn" data-preset="eye-friendly" title="Soft contrast, airy 1.65 line-height, and calm teal accents for comfortable reading." aria-pressed="false">Eye-Friendly</button><button type="button" class="chip preset-btn" data-preset="default" title="Follows your Antigravity / VS Code theme colors directly." aria-pressed="false">Host Default</button><button type="button" class="chip preset-btn" data-preset="warm-paper" title="Low-glare warm tint with reading serif typography." aria-pressed="false">Warm Paper</button><button type="button" class="chip preset-btn" data-preset="compact" title="Tighter density so more syntax fits in a narrow sidebar." aria-pressed="false">Compact</button><button type="button" class="chip preset-btn" data-preset="high-contrast" title="Stronger borders and higher text contrast for quick scanning." aria-pressed="false">Crisp</button></div>
+        </div>
+
+        <div class="style-grid">
+          <div class="control-group">
+            <div class="control-header">
+              <label for="style-font-size">Font Size</label>
+              <span id="style-font-size-val" class="control-val">14px</span>
+            </div>
+            <input id="style-font-size" type="range" min="11" max="18" step="0.5" value="14" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label for="style-line-height">Line Height</label>
+              <span id="style-line-height-val" class="control-val">1.65</span>
+            </div>
+            <input id="style-line-height" type="range" min="1.25" max="2.0" step="0.05" value="1.65" />
+          </div>
+
+          <div class="control-group">
+            <div class="style-section-label">Font</div>
+            <div class="seg-row" role="group" aria-label="Font family">
+              <button type="button" class="seg-btn font-btn" data-font="sans" aria-pressed="true">Sans</button>
+              <button type="button" class="seg-btn font-btn" data-font="serif" aria-pressed="false">Serif</button>
+              <button type="button" class="seg-btn font-btn" data-font="mono" aria-pressed="false">Mono</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="style-section-label">Layout</div>
+            <div class="seg-row" role="group" aria-label="Card layout">
+              <button type="button" class="seg-btn layout-btn" data-layout="auto" aria-pressed="true">Auto</button>
+              <button type="button" class="seg-btn layout-btn" data-layout="side-by-side" aria-pressed="false">Split</button>
+              <button type="button" class="seg-btn layout-btn" data-layout="stacked" aria-pressed="false">Stack</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="style-section-label">Accent Color</div>
+          <div class="swatch-row"><button type="button" class="swatch-btn" data-accent="auto" aria-label="Accent: Host" title="Host" aria-pressed="false" style="background:#3b82f6;"></button><button type="button" class="swatch-btn" data-accent="sky" aria-label="Accent: Sky" title="Sky" aria-pressed="false" style="background:#0ea5e9;"></button><button type="button" class="swatch-btn" data-accent="teal" aria-label="Accent: Teal" title="Teal" aria-pressed="false" style="background:#14b8a6;"></button><button type="button" class="swatch-btn" data-accent="emerald" aria-label="Accent: Sage" title="Sage" aria-pressed="false" style="background:#22c55e;"></button><button type="button" class="swatch-btn" data-accent="amber" aria-label="Accent: Amber" title="Amber" aria-pressed="false" style="background:#f59e0b;"></button><button type="button" class="swatch-btn" data-accent="violet" aria-label="Accent: Violet" title="Violet" aria-pressed="false" style="background:#8b5cf6;"></button></div>
+        </div>
+
+        <div class="style-footer">
+          <label class="checkbox-label">
+            <input id="style-soft-contrast" type="checkbox" checked />
+            <span>Soft eye-care contrast</span>
+          </label>
+          <div class="style-actions">
+            <button id="style-copy-css" type="button" class="mini-btn primary" title="Copy standalone Markdown preview CSS">Copy CSS</button>
+            <button id="style-reset" type="button" class="mini-btn" title="Reset style settings">Reset</button>
+          </div>
         </div>
       </div>
+    </header>
+
+    <main id="md-cards" class="cards-wrap">
+      
+    <section class="card" data-category="headings">
+      <h2 class="card-title">
+        <span>Headings</span>
+        <span class="card-count" data-count-for="headings">4</span>
+      </h2>
+      
+        <article class="item" data-item-id="h1" data-category="headings" data-search="headings heading 1 # heading 1 h1 title header">
+          <div class="item-header">
+            <span class="item-label">Heading 1</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="h1" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="h1" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="h1" tabindex="0" role="button" title="Click to copy syntax"><code># Heading 1</code></pre>
+            <div class="preview-box"><h1 class="md-h1">Heading 1</h1></div>
+          </div>
+        </article>
+        <article class="item" data-item-id="h2" data-category="headings" data-search="headings heading 2 ## heading 2 h2 section header">
+          <div class="item-header">
+            <span class="item-label">Heading 2</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="h2" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="h2" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="h2" tabindex="0" role="button" title="Click to copy syntax"><code>## Heading 2</code></pre>
+            <div class="preview-box"><h2 class="md-h2">Heading 2</h2></div>
+          </div>
+        </article>
+        <article class="item" data-item-id="h3" data-category="headings" data-search="headings heading 3 ### heading 3 h3 subsection header">
+          <div class="item-header">
+            <span class="item-label">Heading 3</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="h3" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="h3" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="h3" tabindex="0" role="button" title="Click to copy syntax"><code>### Heading 3</code></pre>
+            <div class="preview-box"><h3 class="md-h3">Heading 3</h3></div>
+          </div>
+        </article>
+        <article class="item" data-item-id="h4" data-category="headings" data-search="headings heading 4 #### heading 4 h4 header">
+          <div class="item-header">
+            <span class="item-label">Heading 4</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="h4" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="h4" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="h4" tabindex="0" role="button" title="Click to copy syntax"><code>#### Heading 4</code></pre>
+            <div class="preview-box"><h4 class="md-h4">Heading 4</h4></div>
+          </div>
+        </article>
+    </section>
+    <section class="card" data-category="text">
+      <h2 class="card-title">
+        <span>Text Formatting</span>
+        <span class="card-count" data-count-for="text">6</span>
+      </h2>
+      
+        <article class="item" data-item-id="italic" data-category="text" data-search="text formatting italic *italic text* em emphasis slanted">
+          <div class="item-header">
+            <span class="item-label">Italic</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="italic" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="italic" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="italic" tabindex="0" role="button" title="Click to copy syntax"><code>*italic text*</code></pre>
+            <div class="preview-box"><em>italic text</em></div>
+          </div>
+        </article>
+        <article class="item" data-item-id="bold" data-category="text" data-search="text formatting bold **bold text** strong heavy">
+          <div class="item-header">
+            <span class="item-label">Bold</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="bold" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="bold" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="bold" tabindex="0" role="button" title="Click to copy syntax"><code>**bold text**</code></pre>
+            <div class="preview-box"><strong>bold text</strong></div>
+          </div>
+        </article>
+        <article class="item" data-item-id="bold-italic" data-category="text" data-search="text formatting bold + italic ***bold &amp; italic*** strong em combined">
+          <div class="item-header">
+            <span class="item-label">Bold + Italic</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="bold-italic" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="bold-italic" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="bold-italic" tabindex="0" role="button" title="Click to copy syntax"><code>***bold &amp; italic***</code></pre>
+            <div class="preview-box"><strong><em>bold &amp; italic</em></strong></div>
+          </div>
+        </article>
+        <article class="item" data-item-id="strike" data-category="text" data-search="text formatting strikethrough ~~strikethrough~~ del delete cross out">
+          <div class="item-header">
+            <span class="item-label">Strikethrough</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="strike" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="strike" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="strike" tabindex="0" role="button" title="Click to copy syntax"><code>~~strikethrough~~</code></pre>
+            <div class="preview-box"><del>strikethrough</del></div>
+          </div>
+        </article>
+        <article class="item" data-item-id="inline-code" data-category="text" data-search="text formatting inline code `const x = 42` backtick monospace snippet">
+          <div class="item-header">
+            <span class="item-label">Inline Code</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="inline-code" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="inline-code" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="inline-code" tabindex="0" role="button" title="Click to copy syntax"><code>`const x = 42`</code></pre>
+            <div class="preview-box"><code class="md-inline-code">const x = 42</code></div>
+          </div>
+        </article>
+        <article class="item" data-item-id="kbd" data-category="text" data-search="text formatting keyboard key &lt;kbd&gt;⌘&lt;/kbd&gt;+&lt;kbd&gt;k&lt;/kbd&gt; shortcut hotkey html">
+          <div class="item-header">
+            <span class="item-label">Keyboard Key</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="kbd" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="kbd" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="kbd" tabindex="0" role="button" title="Click to copy syntax"><code>&lt;kbd&gt;⌘&lt;/kbd&gt;+&lt;kbd&gt;K&lt;/kbd&gt;</code></pre>
+            <div class="preview-box"><kbd class="md-kbd">⌘</kbd> + <kbd class="md-kbd">K</kbd></div>
+          </div>
+        </article>
+    </section>
+    <section class="card" data-category="lists">
+      <h2 class="card-title">
+        <span>Lists &amp; Tasks</span>
+        <span class="card-count" data-count-for="lists">4</span>
+      </h2>
+      
+        <article class="item" data-item-id="ul" data-category="lists" data-search="lists &amp; tasks bulleted list - first item
+- second item unordered bullets dash">
+          <div class="item-header">
+            <span class="item-label">Bulleted List</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="ul" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="ul" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="ul" tabindex="0" role="button" title="Click to copy syntax"><code>- First item
+- Second item</code></pre>
+            <div class="preview-box"><ul class="md-list"><li>First item</li><li>Second item</li></ul></div>
+          </div>
+        </article>
+        <article class="item" data-item-id="ol" data-category="lists" data-search="lists &amp; tasks numbered list 1. first step
+2. second step ordered numbers steps">
+          <div class="item-header">
+            <span class="item-label">Numbered List</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="ol" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="ol" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="ol" tabindex="0" role="button" title="Click to copy syntax"><code>1. First step
+2. Second step</code></pre>
+            <div class="preview-box"><ol class="md-list"><li>First step</li><li>Second step</li></ol></div>
+          </div>
+        </article>
+        <article class="item" data-item-id="nested-list" data-category="lists" data-search="lists &amp; tasks nested list - parent
+  - child item indent sublist hierarchy">
+          <div class="item-header">
+            <span class="item-label">Nested List</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="nested-list" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="nested-list" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="nested-list" tabindex="0" role="button" title="Click to copy syntax"><code>- Parent
+  - Child item</code></pre>
+            <div class="preview-box"><ul class="md-list"><li>Parent<ul class="md-list"><li>Child item</li></ul></li></ul></div>
+          </div>
+        </article>
+        <article class="item" data-item-id="task-list" data-category="lists" data-search="lists &amp; tasks task list - [x] completed task
+- [ ] pending task checkbox todo gfm checklist">
+          <div class="item-header">
+            <span class="item-label">Task List</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="task-list" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="task-list" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="task-list" tabindex="0" role="button" title="Click to copy syntax"><code>- [x] Completed task
+- [ ] Pending task</code></pre>
+            <div class="preview-box"><ul class="md-tasks"><li><input type="checkbox" checked disabled aria-label="Completed task"> <span>Completed task</span></li><li><input type="checkbox" disabled aria-label="Pending task"> <span>Pending task</span></li></ul></div>
+          </div>
+        </article>
+    </section>
+    <section class="card" data-category="links">
+      <h2 class="card-title">
+        <span>Links &amp; Images</span>
+        <span class="card-count" data-count-for="links">3</span>
+      </h2>
+      
+        <article class="item prefer-vertical" data-item-id="link" data-category="links" data-search="links &amp; images inline link [antigravity docs](https://antigravity.google) url anchor href">
+          <div class="item-header">
+            <span class="item-label">Inline Link</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="link" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="link" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="link" tabindex="0" role="button" title="Click to copy syntax"><code>[Antigravity Docs](https://antigravity.google)</code></pre>
+            <div class="preview-box"><a class="md-link" href="https://antigravity.google" target="_blank" rel="noopener noreferrer">Antigravity Docs</a></div>
+          </div>
+        </article>
+        <article class="item prefer-vertical" data-item-id="ref-link" data-category="links" data-search="links &amp; images reference link [read the guide][docs]
+
+[docs]: https://antigravity.google reference footnote clean">
+          <div class="item-header">
+            <span class="item-label">Reference Link</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="ref-link" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="ref-link" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="ref-link" tabindex="0" role="button" title="Click to copy syntax"><code>[Read the guide][docs]
+
+[docs]: https://antigravity.google</code></pre>
+            <div class="preview-box"><a class="md-link" href="https://antigravity.google" target="_blank" rel="noopener noreferrer">Read the guide</a></div>
+          </div>
+        </article>
+        <article class="item prefer-vertical" data-item-id="image" data-category="links" data-search="links &amp; images image ![architecture diagram](./diagram.png) img picture media alt">
+          <div class="item-header">
+            <span class="item-label">Image</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="image" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="image" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="image" tabindex="0" role="button" title="Click to copy syntax"><code>![Architecture diagram](./diagram.png)</code></pre>
+            <div class="preview-box"><img class="md-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20100%22%20role%3D%22img%22%20aria-label%3D%22Sample%20Markdown%20image%20preview%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%233b82f6%22%20stop-opacity%3D%220.28%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%238b5cf6%22%20stop-opacity%3D%220.32%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22240%22%20height%3D%22100%22%20rx%3D%228%22%20fill%3D%22url(%23g)%22%20stroke%3D%22%2364748b%22%20stroke-opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2238%22%20r%3D%2211%22%20fill%3D%22%23f59e0b%22%20fill-opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M36%2082%20L94%2042%20L134%2072%20L162%2052%20L206%2082%20Z%22%20fill%3D%22%233b82f6%22%20fill-opacity%3D%220.65%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%2294%22%20text-anchor%3D%22middle%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2211%22%20fill%3D%22%2394a3b8%22%3Ediagram.png%20(alt%20text)%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Sample Markdown image preview" /></div>
+          </div>
+        </article>
+    </section>
+    <section class="card" data-category="code">
+      <h2 class="card-title">
+        <span>Code Blocks &amp; Rules</span>
+        <span class="card-count" data-count-for="code">3</span>
+      </h2>
+      
+        <article class="item prefer-vertical" data-item-id="fenced-code" data-category="code" data-search="code blocks &amp; rules fenced code block ```ts
+const greet = (name: string) =&gt; `hi, ${name}`;
+``` fence syntax highlight pre">
+          <div class="item-header">
+            <span class="item-label">Fenced Code Block</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="fenced-code" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="fenced-code" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="fenced-code" tabindex="0" role="button" title="Click to copy syntax"><code>```ts
+const greet = (name: string) =&gt; `Hi, ${name}`;
+```</code></pre>
+            <div class="preview-box"><pre class="md-pre"><code>const greet = (name: string) =&gt; `Hi, ${name}`;</code></pre></div>
+          </div>
+        </article>
+        <article class="item prefer-vertical" data-item-id="diff-block" data-category="code" data-search="code blocks &amp; rules diff code block ```diff
+- oldline()
++ newline()
+``` git patch changes">
+          <div class="item-header">
+            <span class="item-label">Diff Code Block</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="diff-block" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="diff-block" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="diff-block" tabindex="0" role="button" title="Click to copy syntax"><code>```diff
+- oldLine()
++ newLine()
+```</code></pre>
+            <div class="preview-box"><pre class="md-pre md-diff"><span class="diff-del">- oldLine()</span>
+<span class="diff-add">+ newLine()</span></pre></div>
+          </div>
+        </article>
+        <article class="item" data-item-id="hr" data-category="code" data-search="code blocks &amp; rules horizontal rule --- divider separator line">
+          <div class="item-header">
+            <span class="item-label">Horizontal Rule</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="hr" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="hr" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="hr" tabindex="0" role="button" title="Click to copy syntax"><code>---</code></pre>
+            <div class="preview-box"><hr class="md-hr" /></div>
+          </div>
+        </article>
+    </section>
+    <section class="card" data-category="quotes">
+      <h2 class="card-title">
+        <span>Blockquotes &amp; Callouts</span>
+        <span class="card-count" data-count-for="quotes">4</span>
+      </h2>
+      
+        <article class="item prefer-vertical" data-item-id="blockquote" data-category="quotes" data-search="blockquotes &amp; callouts blockquote &gt; clarity beats cleverness. quote citation">
+          <div class="item-header">
+            <span class="item-label">Blockquote</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="blockquote" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="blockquote" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="blockquote" tabindex="0" role="button" title="Click to copy syntax"><code>&gt; Clarity beats cleverness.</code></pre>
+            <div class="preview-box"><blockquote class="md-quote">Clarity beats cleverness.</blockquote></div>
+          </div>
+        </article>
+        <article class="item prefer-vertical" data-item-id="nested-quote" data-category="quotes" data-search="blockquotes &amp; callouts nested quote &gt; outer thought
+&gt;&gt; inner reply reply nested">
+          <div class="item-header">
+            <span class="item-label">Nested Quote</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="nested-quote" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="nested-quote" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="nested-quote" tabindex="0" role="button" title="Click to copy syntax"><code>&gt; Outer thought
+&gt;&gt; Inner reply</code></pre>
+            <div class="preview-box"><blockquote class="md-quote">Outer thought<blockquote class="md-quote">Inner reply</blockquote></blockquote></div>
+          </div>
+        </article>
+        <article class="item prefer-vertical" data-item-id="callout-note" data-category="quotes" data-search="blockquotes &amp; callouts note callout (gfm) &gt; [!note]
+&gt; helpful context for readers. alert admonition github info">
+          <div class="item-header">
+            <span class="item-label">Note Callout (GFM)</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="callout-note" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="callout-note" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="callout-note" tabindex="0" role="button" title="Click to copy syntax"><code>&gt; [!NOTE]
+&gt; Helpful context for readers.</code></pre>
+            <div class="preview-box"><div class="md-callout md-callout-note"><div class="md-callout-title">ℹ Note</div><div>Helpful context for readers.</div></div></div>
+          </div>
+        </article>
+        <article class="item prefer-vertical" data-item-id="callout-warning" data-category="quotes" data-search="blockquotes &amp; callouts warning callout (gfm) &gt; [!warning]
+&gt; breaking change ahead. alert caution tip important">
+          <div class="item-header">
+            <span class="item-label">Warning Callout (GFM)</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="callout-warning" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="callout-warning" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="callout-warning" tabindex="0" role="button" title="Click to copy syntax"><code>&gt; [!WARNING]
+&gt; Breaking change ahead.</code></pre>
+            <div class="preview-box"><div class="md-callout md-callout-warn"><div class="md-callout-title">⚠ Warning</div><div>Breaking change ahead.</div></div></div>
+          </div>
+        </article>
+    </section>
+    <section class="card" data-category="tables">
+      <h2 class="card-title">
+        <span>Tables</span>
+        <span class="card-count" data-count-for="tables">2</span>
+      </h2>
+      
+        <article class="item prefer-vertical" data-item-id="table-basic" data-category="tables" data-search="tables basic table | feature | status |
+| --- | --- |
+| search | ready |
+| themes | ready | grid columns rows gfm">
+          <div class="item-header">
+            <span class="item-label">Basic Table</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="table-basic" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="table-basic" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="table-basic" tabindex="0" role="button" title="Click to copy syntax"><code>| Feature | Status |
+| --- | --- |
+| Search | Ready |
+| Themes | Ready |</code></pre>
+            <div class="preview-box"><table class="md-table"><thead><tr><th>Feature</th><th>Status</th></tr></thead><tbody><tr><td>Search</td><td>Ready</td></tr><tr><td>Themes</td><td>Ready</td></tr></tbody></table></div>
+          </div>
+        </article>
+        <article class="item prefer-vertical" data-item-id="table-align" data-category="tables" data-search="tables column alignment | left | center | right |
+| :--- | :---: | ---: |
+| a | b | 42 | align left center right colon">
+          <div class="item-header">
+            <span class="item-label">Column Alignment</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="table-align" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="table-align" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="table-align" tabindex="0" role="button" title="Click to copy syntax"><code>| Left | Center | Right |
+| :--- | :---: | ---: |
+| A | B | 42 |</code></pre>
+            <div class="preview-box"><table class="md-table"><thead><tr><th style="text-align:left">Left</th><th style="text-align:center">Center</th><th style="text-align:right">Right</th></tr></thead><tbody><tr><td style="text-align:left">A</td><td style="text-align:center">B</td><td style="text-align:right">42</td></tr></tbody></table></div>
+          </div>
+        </article>
+    </section>
+    <section class="card" data-category="extended">
+      <h2 class="card-title">
+        <span>Extended &amp; Escaping</span>
+        <span class="card-count" data-count-for="extended">3</span>
+      </h2>
+      
+        <article class="item prefer-vertical" data-item-id="footnote" data-category="extended" data-search="extended &amp; escaping footnote markdown supports footnotes[^1].
+
+[^1]: note text at bottom. reference citation sup">
+          <div class="item-header">
+            <span class="item-label">Footnote</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="footnote" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="footnote" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="footnote" tabindex="0" role="button" title="Click to copy syntax"><code>Markdown supports footnotes[^1].
+
+[^1]: Note text at bottom.</code></pre>
+            <div class="preview-box"><span>Markdown supports footnotes<sup class="md-fn">1</sup>.</span><div class="md-fn-note">1. Note text at bottom.</div></div>
+          </div>
+        </article>
+        <article class="item prefer-vertical" data-item-id="details" data-category="extended" data-search="extended &amp; escaping collapsible section &lt;details&gt;
+&lt;summary&gt;click to expand&lt;/summary&gt;
+
+hidden details here.
+&lt;/details&gt; accordion toggle summary spoiler">
+          <div class="item-header">
+            <span class="item-label">Collapsible Section</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="details" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="details" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="details" tabindex="0" role="button" title="Click to copy syntax"><code>&lt;details&gt;
+&lt;summary&gt;Click to expand&lt;/summary&gt;
+
+Hidden details here.
+&lt;/details&gt;</code></pre>
+            <div class="preview-box"><details class="md-details"><summary>Click to expand</summary><p>Hidden details here.</p></details></div>
+          </div>
+        </article>
+        <article class="item prefer-vertical" data-item-id="escape" data-category="extended" data-search="extended &amp; escaping escape characters \*not italic\* and \# not a heading backslash literal special">
+          <div class="item-header">
+            <span class="item-label">Escape Characters</span>
+            <div class="item-actions">
+              <button type="button" class="mini-btn copy-btn" data-item-id="escape" title="Copy Markdown syntax">Copy</button>
+              <button type="button" class="mini-btn primary insert-btn" data-item-id="escape" title="Insert Markdown snippet" hidden>Insert</button>
+            </div>
+          </div>
+          <div class="item-body">
+            <pre class="syntax-box" data-item-id="escape" tabindex="0" role="button" title="Click to copy syntax"><code>\*not italic\* and \# not a heading</code></pre>
+            <div class="preview-box"><span>*not italic* and # not a heading</span></div>
+          </div>
+        </article>
+    </section>
+    </main>
+
+    <div id="md-empty" class="empty-state" hidden>
+      No Markdown syntax matches your filter. Try clearing search or choosing <strong>All</strong>.
     </div>
-  </aside>
+
+    <footer class="status-bar">
+      <span id="md-count">29 items</span>
+      <span>Click syntax to copy · v2.1.0_0003</span>
+    </footer>
+
+    <div id="md-toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script>"use strict";(()=>{var w=(s,a)=>()=>(s&&(a=s(s=0)),a);var ee=(s,a)=>()=>(a||s((a={exports:{}}).exports,a),a.exports);var te,M,O=w(()=>{"use strict";te="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" role="img" aria-label="Sample Markdown image preview"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.28"/><stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.32"/></linearGradient></defs><rect width="240" height="100" rx="8" fill="url(#g)" stroke="#64748b" stroke-opacity="0.45"/><circle cx="72" cy="38" r="11" fill="#f59e0b" fill-opacity="0.85"/><path d="M36 82 L94 42 L134 72 L162 52 L206 82 Z" fill="#3b82f6" fill-opacity="0.65"/><text x="120" y="94" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#94a3b8">diagram.png (alt text)</text></svg>'),M=[{id:"headings",title:"Headings",shortTitle:"Headings",items:[{id:"h1",label:"Heading 1",syntax:"# Heading 1",insertTemplate:"# $SEL",placeholder:"Heading 1",previewHtml:'<h1 class="md-h1">Heading 1</h1>',tags:["h1","title","header"]},{id:"h2",label:"Heading 2",syntax:"## Heading 2",insertTemplate:"## $SEL",placeholder:"Heading 2",previewHtml:'<h2 class="md-h2">Heading 2</h2>',tags:["h2","section","header"]},{id:"h3",label:"Heading 3",syntax:"### Heading 3",insertTemplate:"### $SEL",placeholder:"Heading 3",previewHtml:'<h3 class="md-h3">Heading 3</h3>',tags:["h3","subsection","header"]},{id:"h4",label:"Heading 4",syntax:"#### Heading 4",insertTemplate:"#### $SEL",placeholder:"Heading 4",previewHtml:'<h4 class="md-h4">Heading 4</h4>',tags:["h4","header"]}]},{id:"text",title:"Text Formatting",shortTitle:"Text",items:[{id:"italic",label:"Italic",syntax:"*italic text*",insertTemplate:"*$SEL*",placeholder:"italic text",previewHtml:"<em>italic text</em>",tags:["em","emphasis","slanted"]},{id:"bold",label:"Bold",syntax:"**bold text**",insertTemplate:"**$SEL**",placeholder:"bold text",previewHtml:"<strong>bold text</strong>",tags:["strong","heavy"]},{id:"bold-italic",label:"Bold + Italic",syntax:"***bold & italic***",insertTemplate:"***$SEL***",placeholder:"bold & italic",previewHtml:"<strong><em>bold &amp; italic</em></strong>",tags:["strong","em","combined"]},{id:"strike",label:"Strikethrough",syntax:"~~strikethrough~~",insertTemplate:"~~$SEL~~",placeholder:"strikethrough",previewHtml:"<del>strikethrough</del>",tags:["del","delete","cross out"]},{id:"inline-code",label:"Inline Code",syntax:"`const x = 42`",insertTemplate:"`$SEL`",placeholder:"code",previewHtml:'<code class="md-inline-code">const x = 42</code>',tags:["backtick","monospace","snippet"]},{id:"kbd",label:"Keyboard Key",syntax:"<kbd>\u2318</kbd>+<kbd>K</kbd>",insertTemplate:"<kbd>$SEL</kbd>",placeholder:"Enter",previewHtml:'<kbd class="md-kbd">\u2318</kbd> + <kbd class="md-kbd">K</kbd>',tags:["shortcut","hotkey","html"]}]},{id:"lists",title:"Lists & Tasks",shortTitle:"Lists",items:[{id:"ul",label:"Bulleted List",syntax:`- First item
+- Second item`,insertTemplate:`- $SEL
+- Next item`,placeholder:"First item",previewHtml:'<ul class="md-list"><li>First item</li><li>Second item</li></ul>',tags:["unordered","bullets","dash"]},{id:"ol",label:"Numbered List",syntax:`1. First step
+2. Second step`,insertTemplate:`1. $SEL
+2. Second step`,placeholder:"First step",previewHtml:'<ol class="md-list"><li>First step</li><li>Second step</li></ol>',tags:["ordered","numbers","steps"]},{id:"nested-list",label:"Nested List",syntax:`- Parent
+  - Child item`,insertTemplate:`- $SEL
+  - Child item`,placeholder:"Parent",previewHtml:'<ul class="md-list"><li>Parent<ul class="md-list"><li>Child item</li></ul></li></ul>',tags:["indent","sublist","hierarchy"]},{id:"task-list",label:"Task List",syntax:`- [x] Completed task
+- [ ] Pending task`,insertTemplate:`- [x] $SEL
+- [ ] Next task`,placeholder:"Completed task",previewHtml:'<ul class="md-tasks"><li><input type="checkbox" checked disabled aria-label="Completed task"> <span>Completed task</span></li><li><input type="checkbox" disabled aria-label="Pending task"> <span>Pending task</span></li></ul>',tags:["checkbox","todo","gfm","checklist"]}]},{id:"links",title:"Links & Images",shortTitle:"Links",items:[{id:"link",label:"Inline Link",syntax:"[Antigravity Docs](https://antigravity.google)",insertTemplate:"[$SEL](https://example.com)",placeholder:"Link text",previewHtml:'<a class="md-link" href="https://antigravity.google" target="_blank" rel="noopener noreferrer">Antigravity Docs</a>',preferVertical:!0,tags:["url","anchor","href"]},{id:"ref-link",label:"Reference Link",syntax:`[Read the guide][docs]
+
+[docs]: https://antigravity.google`,insertTemplate:`[$SEL][ref]
+
+[ref]: https://example.com`,placeholder:"Read the guide",previewHtml:'<a class="md-link" href="https://antigravity.google" target="_blank" rel="noopener noreferrer">Read the guide</a>',preferVertical:!0,tags:["reference","footnote","clean"]},{id:"image",label:"Image",syntax:"![Architecture diagram](./diagram.png)",insertTemplate:"![$SEL](./image.png)",placeholder:"Alt description",previewHtml:`<img class="md-img" src="${te}" alt="Sample Markdown image preview" />`,preferVertical:!0,tags:["img","picture","media","alt"]}]},{id:"code",title:"Code Blocks & Rules",shortTitle:"Code",items:[{id:"fenced-code",label:"Fenced Code Block",syntax:"```ts\nconst greet = (name: string) => `Hi, ${name}`;\n```",insertTemplate:"```ts\n$SEL\n```",placeholder:"console.log('Hello');",previewHtml:'<pre class="md-pre"><code>const greet = (name: string) =&gt; `Hi, ${name}`;</code></pre>',preferVertical:!0,tags:["fence","syntax","highlight","pre"]},{id:"diff-block",label:"Diff Code Block",syntax:"```diff\n- oldLine()\n+ newLine()\n```",insertTemplate:"```diff\n- old\n+ $SEL\n```",placeholder:"new",previewHtml:`<pre class="md-pre md-diff"><span class="diff-del">- oldLine()</span>
+<span class="diff-add">+ newLine()</span></pre>`,preferVertical:!0,tags:["git","patch","changes"]},{id:"hr",label:"Horizontal Rule",syntax:"---",insertTemplate:`
+---
+`,placeholder:"",previewHtml:'<hr class="md-hr" />',tags:["divider","separator","line"]}]},{id:"quotes",title:"Blockquotes & Callouts",shortTitle:"Quotes",items:[{id:"blockquote",label:"Blockquote",syntax:"> Clarity beats cleverness.",insertTemplate:"> $SEL",placeholder:"Quoted text",previewHtml:'<blockquote class="md-quote">Clarity beats cleverness.</blockquote>',preferVertical:!0,tags:["quote","citation"]},{id:"nested-quote",label:"Nested Quote",syntax:`> Outer thought
+>> Inner reply`,insertTemplate:`> $SEL
+>> Nested quote`,placeholder:"Outer thought",previewHtml:'<blockquote class="md-quote">Outer thought<blockquote class="md-quote">Inner reply</blockquote></blockquote>',preferVertical:!0,tags:["reply","nested"]},{id:"callout-note",label:"Note Callout (GFM)",syntax:`> [!NOTE]
+> Helpful context for readers.`,insertTemplate:`> [!NOTE]
+> $SEL`,placeholder:"Helpful context for readers.",previewHtml:'<div class="md-callout md-callout-note"><div class="md-callout-title">\u2139 Note</div><div>Helpful context for readers.</div></div>',preferVertical:!0,tags:["alert","admonition","github","info"]},{id:"callout-warning",label:"Warning Callout (GFM)",syntax:`> [!WARNING]
+> Breaking change ahead.`,insertTemplate:`> [!WARNING]
+> $SEL`,placeholder:"Breaking change ahead.",previewHtml:'<div class="md-callout md-callout-warn"><div class="md-callout-title">\u26A0 Warning</div><div>Breaking change ahead.</div></div>',preferVertical:!0,tags:["alert","caution","tip","important"]}]},{id:"tables",title:"Tables",shortTitle:"Tables",items:[{id:"table-basic",label:"Basic Table",syntax:`| Feature | Status |
+| --- | --- |
+| Search | Ready |
+| Themes | Ready |`,insertTemplate:`| Column 1 | Column 2 |
+| --- | --- |
+| $SEL | Value |`,placeholder:"Value",previewHtml:'<table class="md-table"><thead><tr><th>Feature</th><th>Status</th></tr></thead><tbody><tr><td>Search</td><td>Ready</td></tr><tr><td>Themes</td><td>Ready</td></tr></tbody></table>',preferVertical:!0,tags:["grid","columns","rows","gfm"]},{id:"table-align",label:"Column Alignment",syntax:`| Left | Center | Right |
+| :--- | :---: | ---: |
+| A | B | 42 |`,insertTemplate:`| Left | Center | Right |
+| :--- | :---: | ---: |
+| $SEL | B | 42 |`,placeholder:"A",previewHtml:'<table class="md-table"><thead><tr><th style="text-align:left">Left</th><th style="text-align:center">Center</th><th style="text-align:right">Right</th></tr></thead><tbody><tr><td style="text-align:left">A</td><td style="text-align:center">B</td><td style="text-align:right">42</td></tr></tbody></table>',preferVertical:!0,tags:["align","left","center","right","colon"]}]},{id:"extended",title:"Extended & Escaping",shortTitle:"Extended",items:[{id:"footnote",label:"Footnote",syntax:`Markdown supports footnotes[^1].
+
+[^1]: Note text at bottom.`,insertTemplate:`$SEL[^1]
+
+[^1]: Footnote text.`,placeholder:"Statement",previewHtml:'<span>Markdown supports footnotes<sup class="md-fn">1</sup>.</span><div class="md-fn-note">1. Note text at bottom.</div>',preferVertical:!0,tags:["reference","citation","sup"]},{id:"details",label:"Collapsible Section",syntax:`<details>
+<summary>Click to expand</summary>
+
+Hidden details here.
+</details>`,insertTemplate:`<details>
+<summary>$SEL</summary>
+
+Hidden content.
+</details>`,placeholder:"Click to expand",previewHtml:'<details class="md-details"><summary>Click to expand</summary><p>Hidden details here.</p></details>',preferVertical:!0,tags:["accordion","toggle","summary","spoiler"]},{id:"escape",label:"Escape Characters",syntax:"\\*not italic\\* and \\# not a heading",insertTemplate:"\\*$SEL\\*",placeholder:"literal",previewHtml:"<span>*not italic* and # not a heading</span>",preferVertical:!0,tags:["backslash","literal","special"]}]}]});var G=w(()=>{"use strict"});function D(s){switch(s){case"serif":return"Georgia, 'Iowan Old Style', 'Palatino Linotype', Cambria, serif";case"mono":return"var(--vscode-editor-font-family, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace)";case"sans":default:return"var(--font-sans, var(--vscode-font-family, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif))"}}function H(s){if(!s||typeof s!="object")return{...m};let a=s,p=new Set(C.map(g=>g.id)),c=typeof a.preset=="string"&&p.has(a.preset)?a.preset:m.preset,l=Number(a.fontSizePx),i=Number.isFinite(l)?Math.min(18,Math.max(11,Math.round(l*2)/2)):m.fontSizePx,y=Number(a.lineHeight),d=Number.isFinite(y)?Math.min(2,Math.max(1.25,Math.round(y*20)/20)):m.lineHeight,o=a.fontFamily==="sans"||a.fontFamily==="serif"||a.fontFamily==="mono"?a.fontFamily:m.fontFamily,h=typeof a.accent=="string"&&a.accent in T?a.accent:m.accent,f=a.layoutMode==="auto"||a.layoutMode==="stacked"||a.layoutMode==="side-by-side"?a.layoutMode:m.layoutMode,b=typeof a.softContrast=="boolean"?a.softContrast:m.softContrast;return{preset:c,fontSizePx:i,lineHeight:d,fontFamily:o,accent:h,layoutMode:f,softContrast:b}}function j(s){let a=H(s),p=T[a.accent],c=a.fontFamily==="serif"?"Georgia, 'Iowan Old Style', 'Palatino Linotype', Cambria, serif":a.fontFamily==="mono"?"ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace":"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",l=a.preset==="warm-paper",i=a.softContrast,y=l?"#faf6ee":i?"#f8fafc":"#ffffff",d=l?"#1f1c18":i?"#1a1d23":"#14171c",o=l?"#332b22":i?"#27303f":"#111827",h=l?"#e7dfd3":i?"#d8dee9":"#f1f5f9",f=l?"#f1e9da":"#eef2f6",b=l?"#2a251f":"#242933",g=l?"#e2d6c0":"#d8dee6",x=l?"#3b3329":"#313846";return`/* Eye-Friendly Markdown Styles (${a.preset}) \u2014 Generated by Antigravity Markdown Cheatsheet */
+:root {
+  color-scheme: light dark;
+  --md-bg: ${y};
+  --md-fg: ${o};
+  --md-accent: ${p.light};
+  --md-code-bg: ${f};
+  --md-border: ${g};
+  --md-font-size: ${a.fontSizePx}px;
+  --md-line-height: ${a.lineHeight};
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --md-bg: ${d};
+    --md-fg: ${h};
+    --md-accent: ${p.dark};
+    --md-code-bg: ${b};
+    --md-border: ${x};
+  }
+}
+
+body {
+  background-color: var(--md-bg);
+  color: var(--md-fg);
+  font-family: ${c};
+  font-size: var(--md-font-size);
+  line-height: var(--md-line-height);
+  max-width: 74ch;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+}
+
+h1, h2, h3, h4 {
+  color: var(--md-fg);
+  line-height: 1.3;
+  margin-top: 1.5em;
+  margin-bottom: 0.6em;
+}
+
+h1, h2 {
+  border-bottom: 1px solid var(--md-border);
+  padding-bottom: 0.25em;
+}
+
+a {
+  color: var(--md-accent);
+  text-underline-offset: 2px;
+}
+
+code {
+  background: var(--md-code-bg);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+pre {
+  background: var(--md-code-bg);
+  border: 1px solid var(--md-border);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+}
+
+blockquote {
+  margin: 1rem 0;
+  padding: 0.4rem 1rem;
+  border-left: 3px solid var(--md-accent);
+  background: var(--md-code-bg);
+  border-radius: 0 6px 6px 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+th, td {
+  border: 1px solid var(--md-border);
+  padding: 0.5rem 0.75rem;
+}
+
+th {
+  background: var(--md-code-bg);
+  font-weight: 600;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--md-border);
+  margin: 1.5rem 0;
+}
+`}var T,C,m,W=w(()=>{"use strict";T={auto:{label:"Host",light:"#2563eb",dark:"#7dd3fc",swatch:"#3b82f6"},sky:{label:"Sky",light:"#0284c7",dark:"#7dd3fc",swatch:"#0ea5e9"},teal:{label:"Teal",light:"#0f766e",dark:"#5eead4",swatch:"#14b8a6"},emerald:{label:"Sage",light:"#15803d",dark:"#86efac",swatch:"#22c55e"},amber:{label:"Amber",light:"#b45309",dark:"#fcd34d",swatch:"#f59e0b"},violet:{label:"Violet",light:"#6d28d9",dark:"#c4b5fd",swatch:"#8b5cf6"}},C=[{id:"eye-friendly",label:"Eye-Friendly",description:"Soft contrast, airy 1.65 line-height, and calm teal accents for comfortable reading.",settings:{fontSizePx:14,lineHeight:1.65,fontFamily:"sans",accent:"teal",layoutMode:"auto",softContrast:!0}},{id:"default",label:"Host Default",description:"Follows your Antigravity / VS Code theme colors directly.",settings:{fontSizePx:13.5,lineHeight:1.5,fontFamily:"sans",accent:"auto",layoutMode:"auto",softContrast:!1}},{id:"warm-paper",label:"Warm Paper",description:"Low-glare warm tint with reading serif typography.",settings:{fontSizePx:14.5,lineHeight:1.7,fontFamily:"serif",accent:"amber",layoutMode:"auto",softContrast:!0}},{id:"compact",label:"Compact",description:"Tighter density so more syntax fits in a narrow sidebar.",settings:{fontSizePx:12.5,lineHeight:1.4,fontFamily:"sans",accent:"sky",layoutMode:"auto",softContrast:!1}},{id:"high-contrast",label:"Crisp",description:"Stronger borders and higher text contrast for quick scanning.",settings:{fontSizePx:14,lineHeight:1.55,fontFamily:"sans",accent:"violet",layoutMode:"auto",softContrast:!1}}],m={preset:"eye-friendly",...C[0].settings}});function U(s,a){let p=new Map;for(let e of M)for(let t of e.items)p.set(t.id,t);let c=H({...m,...a}),l="all",i="",y,d=document.documentElement,o=document.getElementById("md-search"),h=document.getElementById("md-search-clear"),f=document.getElementById("md-style-toggle"),b=document.getElementById("md-style-drawer"),g=document.getElementById("style-font-size"),x=document.getElementById("style-font-size-val"),E=document.getElementById("style-line-height"),A=document.getElementById("style-line-height-val"),k=document.getElementById("style-soft-contrast"),Q=document.getElementById("style-copy-css"),Y=document.getElementById("style-reset"),F=document.getElementById("md-empty"),P=document.getElementById("md-count"),L=document.getElementById("md-toast"),v=e=>{L&&(L.textContent=e,L.classList.add("visible"),y&&clearTimeout(y),y=setTimeout(()=>{L.classList.remove("visible")},1800))},B=async e=>{if(s.copyText&&await s.copyText(e))return!0;try{if(navigator.clipboard?.writeText)return await navigator.clipboard.writeText(e),!0}catch{}try{let t=document.createElement("textarea");t.value=e,t.style.position="fixed",t.style.opacity="0",document.body.appendChild(t),t.select();let n=document.execCommand("copy");return t.remove(),n}catch{return!1}},q=e=>{let t=T[e.accent];d.dataset.preset=e.preset,d.dataset.layout=e.layoutMode,d.dataset.softContrast=e.softContrast?"true":"false",d.dataset.accentCustom=e.accent==="auto"?"false":"true",d.style.setProperty("--user-font-size",`${e.fontSizePx}px`),d.style.setProperty("--user-line-height",String(e.lineHeight)),d.style.setProperty("--user-font-family",D(e.fontFamily)),d.style.setProperty("--accent-light",t.light),d.style.setProperty("--accent-dark",t.dark),g&&(g.value=String(e.fontSizePx)),x&&(x.textContent=`${e.fontSizePx}px`),E&&(E.value=String(e.lineHeight)),A&&(A.textContent=e.lineHeight.toFixed(2)),k&&(k.checked=e.softContrast),document.querySelectorAll(".preset-btn").forEach(n=>{n.setAttribute("aria-pressed",String(n.dataset.preset===e.preset))}),document.querySelectorAll(".font-btn").forEach(n=>{n.setAttribute("aria-pressed",String(n.dataset.font===e.fontFamily))}),document.querySelectorAll(".layout-btn").forEach(n=>{n.setAttribute("aria-pressed",String(n.dataset.layout===e.layoutMode))}),document.querySelectorAll(".swatch-btn").forEach(n=>{let r=n.dataset.accent===e.accent;n.setAttribute("aria-pressed",String(r)),n.textContent=r?"\u2713":""})},u=(e,t=!0)=>{c=H({...c,...e}),q(c),t&&s.onSaveStyle?.(c)},S=()=>{let e=i.trim().toLowerCase(),t=p.size,n=0;document.querySelectorAll(".card").forEach(r=>{let N=r.dataset.category??"",Z=l==="all"||N===l,$=0;r.querySelectorAll(".item").forEach(V=>{let J=V.dataset.search??"",_=Z&&(!e||J.includes(e));V.hidden=!_,_&&($+=1,n+=1)}),r.hidden=$===0;let z=r.querySelector(`[data-count-for="${N}"]`);z&&(z.textContent=String($))}),F&&(F.hidden=n>0),P&&(P.textContent=n===t?`${t} items`:`Showing ${n} of ${t}`),h&&(h.hidden=!i),document.querySelectorAll(".chips .chip").forEach(r=>{r.setAttribute("aria-pressed",String(r.dataset.category===l))})},X=(e,t)=>{typeof e=="string"&&(i=e,o&&(o.value=e)),typeof t=="string"&&(l=t==="all"||M.some(r=>r.id===t)?t:"all"),S()},R=(e,t)=>{document.querySelectorAll(".insert-btn").forEach(n=>{n.hidden=!e,t&&(n.textContent=t,n.title=`${t} Markdown snippet`)})};o?.addEventListener("input",()=>{i=o.value,S()}),h?.addEventListener("click",()=>{i="",o&&(o.value="",o.focus()),S()}),document.addEventListener("keydown",e=>{e.key==="/"&&document.activeElement?.tagName!=="INPUT"&&document.activeElement?.tagName!=="TEXTAREA"?(e.preventDefault(),o?.focus()):e.key==="Escape"&&document.activeElement===o&&i&&(i="",o&&(o.value=""),S())}),document.querySelectorAll(".chips .chip").forEach(e=>{e.addEventListener("click",()=>{l=e.dataset.category??"all",S()})}),f?.addEventListener("click",()=>{if(!b)return;let e=f.getAttribute("aria-expanded")==="true";f.setAttribute("aria-expanded",String(!e)),b.hidden=e}),document.querySelectorAll(".preset-btn").forEach(e=>{e.addEventListener("click",()=>{let t=e.dataset.preset,n=C.find(r=>r.id===t);n&&(u({preset:n.id,...n.settings},!0),v(`\u2713 Applied ${n.label} style`))})}),g?.addEventListener("input",()=>{u({fontSizePx:Number(g.value)},!0)}),E?.addEventListener("input",()=>{u({lineHeight:Number(E.value)},!0)}),document.querySelectorAll(".font-btn").forEach(e=>{e.addEventListener("click",()=>{u({fontFamily:e.dataset.font},!0)})}),document.querySelectorAll(".layout-btn").forEach(e=>{e.addEventListener("click",()=>{u({layoutMode:e.dataset.layout},!0)})}),document.querySelectorAll(".swatch-btn").forEach(e=>{e.addEventListener("click",()=>{u({accent:e.dataset.accent},!0)})}),k?.addEventListener("change",()=>{u({softContrast:k.checked},!0)}),Q?.addEventListener("click",async()=>{let e=j(c);if(s.onExportCss&&await s.onExportCss(e,c)){v("\u2713 Copied eye-friendly Markdown CSS");return}let t=await B(e);v(t?"\u2713 Copied eye-friendly Markdown CSS":"\u26A0 Could not copy CSS")}),Y?.addEventListener("click",()=>{u({...m},!0),v("\u2713 Style reset to Eye-Friendly")});let I=async e=>{let t=p.get(e);if(!t)return;let n=await B(t.syntax);v(n?`\u2713 Copied ${t.label}`:"\u26A0 Clipboard unavailable")};return document.querySelectorAll(".copy-btn").forEach(e=>{e.addEventListener("click",()=>{e.dataset.itemId&&I(e.dataset.itemId)})}),document.querySelectorAll(".syntax-box").forEach(e=>{e.addEventListener("click",()=>{e.dataset.itemId&&I(e.dataset.itemId)}),e.addEventListener("keydown",t=>{(t.key==="Enter"||t.key===" ")&&e.dataset.itemId&&(t.preventDefault(),I(e.dataset.itemId))})}),document.querySelectorAll(".insert-btn").forEach(e=>{e.addEventListener("click",async()=>{let t=e.dataset.itemId;if(!t)return;let n=p.get(t);!n||!s.onInsertItem||(await s.onInsertItem(n),v(`\u2713 ${s.insertLabel??"Inserted"}: ${n.label}`))})}),document.querySelectorAll(".preview-box a[href]").forEach(e=>{e.addEventListener("click",t=>{s.onOpenLink&&(t.preventDefault(),s.onOpenLink(e.href))})}),q(c),R(s.canInsert,s.insertLabel),S(),{applyStyle:u,setFilter:X,setInsertCapability:R,getStyle:()=>({...c})}}var K=w(()=>{"use strict";O();G();W()});var ae=ee(()=>{K();U({canInsert:!1})});ae();})();
+</script>
 </body>
 </html>
