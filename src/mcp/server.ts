@@ -29,7 +29,7 @@ function resolveDataDir(): string {
       if (value) return value;
     }
   }
-  return path.join(os.tmpdir(), 'antigravity-md-cheatsheet');
+  return path.join(os.tmpdir(), 'md-cheatsheet-vsix');
 }
 
 function getPrefsPath(dataDir: string): string {
@@ -63,7 +63,7 @@ async function main(): Promise<void> {
 
   const server = new McpServer(
     {
-      name: 'antigravity-md-cheatsheet',
+      name: 'md-cheatsheet-vsix',
       version: APP_VERSION.tag,
     },
     {
@@ -259,6 +259,6 @@ async function main(): Promise<void> {
 }
 
 main().catch((err) => {
-  console.error('[antigravity-md-cheatsheet] Fatal MCP server error:', err);
+  console.error('[md-cheatsheet-vsix] Fatal MCP server error:', err);
   process.exit(1);
 });

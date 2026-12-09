@@ -15,7 +15,7 @@ execFileSync(process.execPath, buildArgs, { cwd: rootDir, stdio: 'inherit' });
 
 // 2. Read current version tag and package VSIX without double-bumping in vscode:prepublish
 const info = readVerifiedVersion();
-const outFile = `antigravity-md-cheatsheet-${info.tag}.vsix`;
+const outFile = `md-cheatsheet-vsix-${info.tag}.vsix`;
 const vsceBin = path.join(rootDir, 'node_modules', '.bin', 'vsce');
 
 execFileSync(vsceBin, ['package', '--no-dependencies', '-o', outFile], {

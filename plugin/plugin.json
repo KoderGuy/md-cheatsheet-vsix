@@ -7,7 +7,7 @@
   "author": "Richard Chong",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Koderguy/cursor-md-ext"
+    "url": "https://github.com/KoderGuy/md-cheatsheet-vsix"
   },
   "suggestedPrompts": [
     "Open the interactive Markdown cheatsheet",

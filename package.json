@@ -1,8 +1,8 @@
 {
-  "name": "antigravity-md-cheatsheet",
-  "displayName": "Antigravity Markdown Cheatsheet",
+  "name": "md-cheatsheet-vsix",
+  "displayName": "Markdown Cheatsheet",
   "version": "2.1.0",
-  "description": "Interactive Markdown syntax cheatsheet with live previews, click-to-insert, search, and an eye-friendly CSS styling engine — built for Antigravity IDE and Antigravity App.",
+  "description": "Interactive Markdown syntax cheatsheet with live previews, click-to-insert, search, and an eye-friendly CSS styling engine — works in VS Code, Antigravity IDE, and Antigravity App.",
   "keywords": [
     "markdown",
     "antigravity",
@@ -17,13 +17,13 @@
     "Formatters"
   ],
   "publisher": "Koderguy",
-  "homepage": "https://github.com/Koderguy/cursor-md-ext#readme",
+  "homepage": "https://github.com/KoderGuy/md-cheatsheet-vsix#readme",
   "bugs": {
-    "url": "https://github.com/Koderguy/cursor-md-ext/issues"
+    "url": "https://github.com/KoderGuy/md-cheatsheet-vsix/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Koderguy/cursor-md-ext.git"
+    "url": "git+https://github.com/KoderGuy/md-cheatsheet-vsix.git"
   },
   "engines": {
     "vscode": "^1.85.0"

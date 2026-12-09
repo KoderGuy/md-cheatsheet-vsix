@@ -1,4 +1,4 @@
-# Antigravity Markdown Cheatsheet
+# Markdown Cheatsheet (`md-cheatsheet-vsix`)
 
 [![License: ISC](https://img.shields.io/badge/License-ISC-teal.svg)](LICENSE)
 [![VS Code](https://img.shields.io/badge/VS%20Code-%5E1.85.0-blue.svg)](https://code.visualstudio.com/)
@@ -30,7 +30,7 @@ An interactive Markdown syntax cheatsheet with live visual previews, instant sea
    npm install
    make package
    ```
-2. In **VS Code** or **Antigravity IDE**, open the Command Palette (`⌘⇧P` / `Ctrl+Shift+P`), run **`Extensions: Install from VSIX...`**, and select `antigravity-md-cheatsheet-v<version>.vsix`.
+2. In **VS Code** or **Antigravity IDE**, open the Command Palette (`⌘⇧P` / `Ctrl+Shift+P`), run **`Extensions: Install from VSIX...`**, and select `md-cheatsheet-vsix-v<version>.vsix`.
 
 | Environment | How It Works |
 | :--- | :--- |
