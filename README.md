@@ -85,6 +85,8 @@ npm install
 npm run typecheck    # Syncs version files and runs TypeScript type checking
 make build           # Auto-increments build (+1) and builds minified IDE + plugin bundles
 make package         # Auto-increments build (+1) and packages unified .vsix
+make release-check   # Dry-run: verifies existing .vsix matches .semver.state (never builds or bumps)
+make release         # Tags & publishes the existing matching .vsix (never builds or bumps)
 make test-semver     # Runs the standalone SemVer test suite
 make version         # Prints current version tag (e.g. v2.1.0_0004)
 make version-verify  # Verifies .semver.state integrity and monotonicity

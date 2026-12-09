@@ -1,7 +1,7 @@
 SEMVER_FILE := $(abspath .semver.state)
 include tools/semver/semver.mk
 
-.PHONY: build build-ide build-plugin package typecheck test-semver version-sync \
+.PHONY: build build-ide build-plugin package release release-check typecheck test-semver version-sync \
         bump-patch bump-minor bump-major
 
 version-sync:
@@ -27,6 +27,12 @@ build-plugin:
 
 package:
 	@npm run package:vsix
+
+release-check:
+	@node scripts/release.mjs --dry-run
+
+release:
+	@node scripts/release.mjs
 
 test-semver:
 	@sh tools/semver/test_semver.sh

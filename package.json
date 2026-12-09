@@ -116,7 +116,9 @@
     "build:ide": "node scripts/build.mjs --ide",
     "build:plugin": "node scripts/build.mjs --plugin",
     "vscode:prepublish": "node scripts/build.mjs --no-bump",
-    "package:vsix": "node scripts/package-vsix.mjs"
+    "package:vsix": "node scripts/package-vsix.mjs",
+    "release:check": "node scripts/release.mjs --dry-run",
+    "release": "node scripts/release.mjs"
   },
   "license": "MIT",
   "author": "Richard Chong",
