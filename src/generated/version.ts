@@ -5,8 +5,8 @@ export const APP_VERSION = {
   major: 2,
   minor: 1,
   patch: 0,
-  build: 5,
-  buildPadded: "0005",
-  full: "v2.1.0+5",
-  tag: "v2.1.0_0005",
+  build: 6,
+  buildPadded: "0006",
+  full: "v2.1.0+6",
+  tag: "v2.1.0_0006",
 } as const;

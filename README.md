@@ -1,6 +1,6 @@
 # Markdown Cheatsheet (`md-cheatsheet-vsix`)
 
-[![License: ISC](https://img.shields.io/badge/License-ISC-teal.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
 [![VS Code](https://img.shields.io/badge/VS%20Code-%5E1.85.0-blue.svg)](https://code.visualstudio.com/)
 [![Antigravity](https://img.shields.io/badge/Antigravity-IDE%20%2B%20App%20MCP-0f766e.svg)](https://antigravity.google)
 
@@ -97,4 +97,4 @@ make bump-major      # Bumps MAJOR, resets minor, patch & build to 0000, syncs m
 
 ## License
 
-[ISC](LICENSE) © Richard Chong
+[MIT](LICENSE) © 2026 Richard Chong

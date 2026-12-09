@@ -118,7 +118,7 @@
     "vscode:prepublish": "node scripts/build.mjs --no-bump",
     "package:vsix": "node scripts/package-vsix.mjs"
   },
-  "license": "ISC",
+  "license": "MIT",
   "author": "Richard Chong",
   "type": "commonjs",
   "dependencies": {
